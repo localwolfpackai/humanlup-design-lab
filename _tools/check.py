@@ -141,7 +141,11 @@ for lab in labs:
 
 # Showcase rows and their screenshots.
 build = open(os.path.join(ROOT, "showcase", "build.py"), encoding="utf-8").read()
-for slug in re.findall(r'^\s*\("(\d{3}-[^"]+)"', build, re.M):
+shown = re.findall(r'^\s*\("(\d{3}-[^"]+)"', build, re.M)
+for d in pieces:
+    if d not in shown:
+        fails.append(f"showcase/build.py: {d} has a folder but no row in PIECES, so the showcase leaves it out")
+for slug in shown:
     if f"showcase/shots/{slug}.jpg" not in FILESET:
         fails.append(f"showcase/build.py: {slug} has no showcase/shots/{slug}.jpg")
     if slug not in pieces:
