@@ -152,6 +152,10 @@
           outline: 2px solid var(--color-brand);
           outline-offset: 3px;
         }
+        /* Madder on ink is under 2:1, so on the dark card the ring goes light. */
+        .bg-fg :focus-visible {
+          outline-color: var(--color-bg);
+        }
         ::selection {
           background: var(--color-fg);
           color: var(--color-bg);
@@ -332,6 +336,12 @@
             0 0 0 4px var(--color-fg);
         }
       }
+
+      /* Outside the layers so it beats the text-soft utility. Soft gray reads on the wall but drops
+         under 3:1 on Heather and Lake felt, so the echo line turns to ink when the panels go up. */
+      [data-room="hung"] .on-felt {
+        color: var(--color-fg);
+      }
     </style>
   </head>
   <body>
@@ -346,7 +356,7 @@
         <nav class="hl-grid relative items-center py-4" aria-label="Main">
           <a
             href="#room"
-            class="hl-hit col-span-2 inline-flex items-center text-title font-bold tracking-tight sm:col-span-3"
+            class="hl-hit col-span-2 inline-flex items-center justify-self-start text-title font-bold tracking-tight sm:col-span-3"
             style="font-variation-settings: 'wdth' 140"
             >Halden</a
           >
@@ -411,7 +421,7 @@
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Felt color" id="hero-swatches"></div>
-            <p class="text-small text-soft lg:text-right">
+            <p class="on-felt text-small text-soft lg:text-right">
               Echo in a 12 by 14 ft office:
               <span class="font-semibold text-fg tabular-nums" id="rt">1.1</span> seconds.
             </p>
