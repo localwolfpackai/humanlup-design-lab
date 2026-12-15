@@ -548,6 +548,8 @@
         const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
         const Ldark = lumHex(DARK),
           Llight = lumHex(LIGHT);
+        // The wall's light-and-shadow wash (10 percent) plus the stipple's average pull (about 2 percent).
+        const FINISH = 0.12;
 
         /* ---------- The lexicon: what a room sentence does to a paint ---------- */
         // L and C are nudges in OKLCH; h with w pulls the hue; cmin sets a chroma floor for named colors.
@@ -647,21 +649,28 @@
           C = Math.min(0.17, Math.max(0.008, Math.max(C, cmin)));
           L = Math.min(0.95, Math.max(0.26, L));
 
-          // Lettering must read on it: push lightness out of the middle band until dark or light type hits 4.5:1.
-          let lin, Y, best;
-          for (let i = 0; i < 40; i++) {
+          // Lettering must read on the wall as drawn, not on the flat color: the finish lightens it up to
+          // FINISH toward white (top left, light ink's worst case) and darkens it as much toward black
+          // (bottom right, dark ink's worst case). Push lightness out of the middle band until one ink
+          // clears 4.6:1 against its worst case.
+          let lin, Y, onDark, onLight;
+          for (let i = 0; i < 60; i++) {
             const c = fit(L, C, h);
             lin = oklchToLinear(L, c, h);
             Y = lum(lin);
-            best = Math.max(ratio(Y, Ldark), ratio(Y, Llight));
-            if (best >= 4.6) {
+            const g = lin.map((v) => toGam(Math.min(1, Math.max(0, v))));
+            const lighter = lum(g.map((v) => toLin(v * (1 - FINISH) + FINISH)));
+            const darker = lum(g.map((v) => toLin(v * (1 - FINISH))));
+            onDark = ratio(darker, Ldark);
+            onLight = ratio(lighter, Llight);
+            if (Math.max(onDark, onLight) >= 4.6) {
               C = c;
               break;
             }
             L += L >= 0.6 ? 0.006 : -0.006;
           }
           const hex = hexOf(lin);
-          const ink = ratio(Y, Ldark) >= ratio(Y, Llight) ? DARK : LIGHT;
+          const ink = onDark >= onLight ? DARK : LIGHT;
 
           const strength = (r) => (r.w || 0) + Math.abs(r.L || 0) * 6 + Math.abs(r.C || 0) * 12 + (r.cmin ? 3 : 0);
           const ranked = [...hits].sort((a, b) => strength(b) - strength(a));
@@ -853,22 +862,22 @@
             draw(performance.now());
             return;
           }
-          const cols = columns();
-          const n = Math.ceil(H / 24) + 2;
-          roll = {
-            to: c,
-            t0: performance.now(),
-            flipped: false,
-            bands: cols.map((col, i) => ({
-              ...col,
-              down: i % 2 === 0,
-              delay: i * STAGGER,
-              l: wobble(n, 4, i + c.no),
-              r: wobble(n, 4, i * 3.1 + c.no),
-              lead: wobble(11, 9, i * 7.7 + c.no),
-            })),
-          };
+          roll = { to: c, t0: performance.now(), flipped: false, bands: bands(c) };
           raf = requestAnimationFrame(tick);
+        }
+
+        // Passes for the current wall size. Called again on resize so a roll keeps going when the wall
+        // grows or shrinks under it (on phones the card's reasons can change its height mid-roll).
+        function bands(c) {
+          const n = Math.ceil(H / 24) + 2;
+          return columns().map((col, i) => ({
+            ...col,
+            down: i % 2 === 0,
+            delay: i * STAGGER,
+            l: wobble(n, 4, i + c.no),
+            r: wobble(n, 4, i * 3.1 + c.no),
+            lead: wobble(11, 9, i * 7.7 + c.no),
+          }));
         }
 
         /* ---------- The chip, the bag, the words ---------- */
@@ -999,12 +1008,8 @@
           clearTimeout(rt);
           rt = setTimeout(() => {
             size();
-            if (roll) {
-              current = roll.to;
-              roll = null;
-              setInk(current);
-            }
-            draw(performance.now());
+            if (roll) roll.bands = bands(roll.to);
+            else draw(performance.now());
           }, 60);
         }).observe(wall);
         document.fonts?.ready.then(() => {
