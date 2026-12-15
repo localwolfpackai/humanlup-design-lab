@@ -15,7 +15,7 @@ There is no shared stylesheet. Each place keeps its own.
 | What | Where | What is in it |
 |---|---|---|
 | A piece | `NNN-name/index.html`, in `:root` or the first `<style>` | That piece's colors, fonts, sizes and spacing. |
-| A lab (new shape, PR #2) | `labs/NN-name/index.html`, the `@theme` block | Tailwind v4 tokens. A `HUMANLUP` group (frame accent `#2b44c7`) and a `BRAND` group for the made-up brand, plus a 12, 8 and 4 column grid and a G key overlay. |
+| A lab (`labs/`, from Lab 48 on) | `labs/NN-name/index.html`, the `@theme` block | Tailwind v4 tokens. A `HUMANLUP` group (frame accent `#2b44c7`) and a `BRAND` group for the made-up brand, plus a 12, 8 and 4 column grid and a G key overlay. |
 | The showcase | `showcase/build.py`, the `PIECES` list | Ground, ink and title color for each piece. The build stops if ink is under 7:1 or the title is under 3:1 on the ground. |
 | The showcase frame | `showcase/template.html`, the `<style>` block | `--g` ground, `--i` ink, `--a` accent (they ease between pieces), Archivo and Inter, 44 px minimum controls. |
 | Social cards | `_social/card.js` | Card layout, 1080 by 1350 and 1600 by 900, Archivo, Inter and JetBrains Mono. Colors come from each job. |

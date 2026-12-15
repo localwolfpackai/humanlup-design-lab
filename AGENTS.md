@@ -9,7 +9,7 @@ Small web pieces, one HTML file each, by Anthony Lupo (HumanLup). No build step,
 ## Where things are
 
 - `NNN-name/index.html` one piece. Beside it: `preview.jpg` (1440 by 900), `card.jpg` (1080 by 1350), `POST.md` (the caption).
-- `labs/NN-name/` the newer folder shape, proposed in PR #2 (Lab 48 Halden). Same idea plus `SKILL.md` and `PROMPT.md`. Not merged yet.
+- `labs/NN-name/` the newer folder shape, first used by Lab 48 Halden. Same idea plus `SKILL.md` and `PROMPT.md`. `_tools/meta.py` and the README table do not cover `labs/` yet.
 - `showcase/` the page that flips through everything. `index.html` is generated: edit `template.html` and the `PIECES` list in `build.py`, then run `python3 showcase/build.py` (needs Pillow).
 - `_social/` cards and captions. `card.js` makes the cards with Playwright.
 - `_video/` `clip.js` makes 1080 by 1920 clips with the HumanLup outro. `VIDEO-PROMPT.md` is the prompt that runs it.
