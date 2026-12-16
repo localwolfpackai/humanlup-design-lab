@@ -1,0 +1,809 @@
+<!doctype html>
+<!-- Margin notes: a recipe demo on the HumanLup Labs shared base. See SKILL.md beside this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Margin notes</title>
+    <meta name="description" content="Notes that set in the page margin, tied to their word by a drawn line, and open in place on a phone." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap"
+    />
+
+    <script>
+      // Tailwind's browser build warns on every load that it is not for production. Drop that one line so the
+      // console stays clean; every other warning still shows.
+      (() => {
+        const warn = console.warn;
+        console.warn = (...a) => {
+          if (typeof a[0] === "string" && a[0].startsWith("The browser build of Tailwind CSS")) return;
+          warn.apply(console, a);
+        };
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        /* A closed system: Tailwind's default palette, type sizes, faces, radii and breakpoints are off. */
+        --color-*: initial;
+        --text-*: initial;
+        --font-*: initial;
+        --radius-*: initial;
+        --breakpoint-*: initial;
+
+        /* Three tiers only. Phone is the default, sm: is tablet, lg: is desktop. */
+        --breakpoint-sm: 40rem; /* 640 */
+        --breakpoint-lg: 64rem; /* 1024 */
+
+        /* Spacing: Tailwind steps 1 2 3 4 6 8 12 16 = 4 8 12 16 24 32 48 64 px. Use only those. */
+        --spacing: 4px;
+
+        /* HUMANLUP: the studio frame (cards, showcase, overlay). Values from the HumanLup Design system. */
+        --color-surface: #f5f5f2;
+        --color-raised: #fbfbf8;
+        --color-sunken: #e7e7e3;
+        --color-edge: #dee2de;
+        --color-ink: #202020;
+        --color-ink-body: #262323d8;
+        --color-ink-subtle: #262323b3;
+        --color-ink-muted: #26232380;
+        --color-accent: #2b44c7;
+        --color-on-accent: #fbfbf8;
+        --color-accent-on-dark: #6ca5fb;
+        --color-dark: #1a1817;
+        --color-dark-ink: #f5f5f2b3;
+        --color-success: #008234;
+        --color-danger: #d33d32;
+        --color-white: #ffffff;
+        --color-black: #000000;
+
+        /* BRAND: each Lab owns these. Defaults are the HumanLup values so the base renders. */
+        --color-bg: #f5f5f2;
+        --color-fg: #202020;
+        --color-soft: #262323b3;
+        --color-line: #dee2de;
+        --color-tint: #e7e7e3;
+        --color-brand: #2b44c7;
+        --color-on-brand: #fbfbf8;
+        --font-display: "Instrument Sans", system-ui, sans-serif;
+        --font-body: "Instrument Sans", system-ui, sans-serif;
+        --font-sans: "Instrument Sans", system-ui, sans-serif;
+
+        /* Type scale: fixed steps, fluid between 390 and 1440. Use these names, no other sizes. */
+        --text-caption: 12px;
+        --text-caption--line-height: 1.5;
+        --text-small: 14px;
+        --text-small--line-height: 1.5;
+        --text-body: 16px;
+        --text-body--line-height: 1.55;
+        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
+        --text-lead--line-height: 1.45;
+        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
+        --text-title--line-height: 1.25;
+        --text-title--letter-spacing: -0.01em;
+        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
+        --text-heading--line-height: 1.1;
+        --text-heading--letter-spacing: -0.02em;
+        --text-headline: clamp(36px, 6vw, 52px);
+        --text-headline--line-height: 1;
+        --text-headline--letter-spacing: -0.03em;
+        --text-display: clamp(44px, 8vw, 76px);
+        --text-display--line-height: 0.94;
+        --text-display--letter-spacing: -0.035em;
+        --text-poster: clamp(64px, 14vw, 184px);
+        --text-poster--line-height: 0.86;
+        --text-poster--letter-spacing: -0.045em;
+
+        --radius-xs: 2px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+
+        --shadow-control: 0 0 0 1px #2020201a, 0 2px 3px 0 #0000000f, inset 0 2px 0 0 #ffffff99;
+        --shadow-card: 0 0 0 1px #00000014, 0 0 20px 0 #00000008, 0 36px 28px 0 #00000005, 0 4px 5px 0 #0000000f;
+        --shadow-float: 0 0 0 1px #1a18171a, 0 30px 60px -18px #1a181747, 0 12px 24px -12px #1a18172e;
+
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @layer base {
+        /* Grid tokens. Phone 4 cols, 16 gutter, 20 margin. */
+        :root {
+          --cols: 4;
+          --gutter: 16px;
+          --margin: 20px;
+          --maxw: 1280px;
+        }
+        @media (min-width: 640px) {
+          :root {
+            --cols: 8;
+            --gutter: 20px;
+            --margin: 32px;
+          }
+        }
+        @media (min-width: 1024px) {
+          :root {
+            --cols: 12;
+            --gutter: 24px;
+            --margin: 48px;
+          }
+        }
+
+        html {
+          -webkit-text-size-adjust: 100%;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+        }
+        html,
+        body {
+          overflow-x: clip;
+        }
+        body {
+          margin: 0;
+          background: var(--color-bg);
+          color: var(--color-fg);
+          font-family: var(--font-body);
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+        }
+        h1,
+        h2,
+        h3,
+        h4 {
+          font-family: var(--font-display);
+          font-weight: 600;
+          text-wrap: balance;
+        }
+        p {
+          text-wrap: pretty;
+        }
+        :focus-visible {
+          outline: 2px solid var(--color-brand);
+          outline-offset: 3px;
+        }
+        ::selection {
+          background: var(--color-brand);
+          color: var(--color-on-brand);
+        }
+
+        /* Grid children span the full row unless a col-span utility says otherwise. */
+        .hl-grid > * {
+          grid-column: 1 / -1;
+          min-width: 0;
+        }
+
+        /* Reveal: hidden only when Motion loaded and motion is allowed. */
+        .hl-motion [data-reveal] {
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+          }
+        }
+      }
+
+      @layer components {
+        /* The page grid. Put it on any section; children use col-span-* and col-start-*. */
+        .hl-grid {
+          display: grid;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          column-gap: var(--gutter);
+          width: 100%;
+          max-width: calc(var(--maxw) + 2 * var(--margin));
+          margin-inline: auto;
+          padding-inline: var(--margin);
+          box-sizing: border-box;
+        }
+        /* Nested rows that keep the page columns: col-span-N plus hl-sub (or grid grid-cols-subgrid). */
+        .hl-sub {
+          display: grid;
+          grid-template-columns: subgrid;
+          column-gap: var(--gutter);
+        }
+        /* The one grid break per page: runs edge to edge from inside any .hl-grid. */
+        .hl-bleed {
+          grid-column: 1 / -1;
+          width: 100vw;
+          margin-inline: calc(50% - 50vw);
+        }
+        /* Controls: never under 44 px. */
+        .hl-hit {
+          min-height: 44px;
+          min-width: 44px;
+        }
+
+        /* Column overlay, toggled with G. Studio tool, never part of the brand. */
+        .hl-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 2147483000;
+          pointer-events: none;
+        }
+        .hl-overlay[hidden] {
+          display: none;
+        }
+        .hl-overlay .hl-grid {
+          height: 100%;
+        }
+        .hl-overlay .hl-grid > span {
+          grid-column: auto;
+          height: 100%;
+          background: color-mix(in oklch, var(--color-accent) 9%, transparent);
+          box-shadow:
+            inset 1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent),
+            inset -1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent);
+        }
+        .hl-overlay .hl-grid > span:nth-child(n + 5) {
+          display: none;
+        }
+        @media (min-width: 640px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 5) {
+            display: block;
+          }
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: none;
+          }
+        }
+        @media (min-width: 1024px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: block;
+          }
+        }
+      }
+    </style>
+    <style type="text/tailwindcss">
+      /* MARGIN NOTES. Everything the technique needs lives in this block and the script at the end. */
+      @layer components {
+        .mn {
+          position: relative;
+          --mn-gap: 16px; /* space between stacked notes */
+        }
+        .mn-flow p {
+          line-height: 1.7; /* room in the leading for the line to run through */
+        }
+
+        /* The word. An inline-block button: 44 px tall to the finger, zero extra height to the line. */
+        .mn-ref {
+          display: inline-block;
+          padding: 12px 2px;
+          margin: -12px -2px;
+          border: 0;
+          background: none;
+          font: inherit;
+          line-height: inherit;
+          letter-spacing: inherit;
+          color: inherit;
+          cursor: pointer;
+          white-space: nowrap;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .mn-word {
+          text-decoration: underline dotted;
+          text-decoration-color: var(--color-brand);
+          text-decoration-thickness: 1.5px;
+          text-underline-offset: 0.24em;
+          transition: color 140ms var(--ease-out);
+        }
+        .mn-ref:hover .mn-word,
+        .mn-ref[aria-expanded="true"] .mn-word {
+          color: var(--color-brand);
+        }
+        .mn-ref[aria-expanded="true"] .mn-word {
+          text-decoration-style: solid;
+        }
+
+        /* The note. Phone and tablet: opens in place under its paragraph. */
+        .mn-note {
+          display: grid;
+          grid-template-rows: 0fr;
+          visibility: hidden;
+          transition:
+            grid-template-rows 280ms var(--ease-out),
+            visibility 0s linear 280ms;
+        }
+        .mn-note[data-open="true"] {
+          grid-template-rows: 1fr;
+          visibility: visible;
+          transition:
+            grid-template-rows 280ms var(--ease-out),
+            visibility 0s;
+        }
+        .mn-inner {
+          min-height: 0;
+          overflow: hidden;
+        }
+        .mn-body {
+          position: relative;
+          margin: 8px 0 24px;
+          padding: 0 48px 0 16px;
+          box-shadow: inset 2px 0 0 var(--color-brand);
+        }
+        .mn-term {
+          font-family: var(--font-display);
+          font-size: var(--text-title);
+          line-height: var(--text-title--line-height);
+          letter-spacing: var(--text-title--letter-spacing);
+          font-weight: 600;
+        }
+        .mn-text {
+          margin-top: 4px;
+          font-size: var(--text-small);
+          line-height: 1.55;
+          color: var(--color-soft);
+        }
+        .mn-close {
+          position: absolute;
+          right: 0;
+          top: calc((var(--text-title) * 1.25 - 44px) / 2);
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          border: 0;
+          border-radius: var(--radius-md);
+          background: none;
+          color: var(--color-soft);
+          cursor: pointer;
+        }
+        .mn-close:hover {
+          color: var(--color-fg);
+          background: var(--color-tint);
+        }
+        .mn-lines {
+          display: none;
+        }
+
+        /* Desktop: the note sits in the margin columns, tied to its word by a drawn line. */
+        @media (min-width: 1024px) {
+          .mn-note {
+            position: absolute;
+            left: var(--mn-x, 0);
+            width: var(--mn-w, 0);
+            top: 0;
+            display: block;
+            opacity: 0;
+            transform: translateX(-8px);
+            transition:
+              opacity 200ms var(--ease-out),
+              transform 200ms var(--ease-out),
+              visibility 0s linear 200ms;
+          }
+          .mn-note[data-open="true"] {
+            opacity: 1;
+            transform: none;
+            transition:
+              opacity 280ms var(--ease-out) 260ms,
+              transform 280ms var(--ease-emph) 260ms,
+              visibility 0s;
+          }
+          .mn-inner {
+            overflow: visible;
+          }
+          .mn-body {
+            margin: 0;
+            padding: 0 48px 0 0;
+            box-shadow: none;
+          }
+          .mn-ref[aria-expanded="true"] .mn-word {
+            text-decoration-color: transparent; /* the drawn line takes over the underline */
+          }
+          .mn-lines {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 0;
+            overflow: visible;
+            pointer-events: none;
+          }
+          .mn-lines path {
+            fill: none;
+            stroke: var(--color-brand);
+            stroke-width: 1.5px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            transition: stroke-dashoffset 200ms var(--ease-out);
+          }
+          .mn-lines path[data-open="true"] {
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 420ms var(--ease-emph);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hl-grid gap-y-6 pt-12 pb-12 lg:pt-16">
+        <h1 class="col-span-4 text-headline sm:col-span-6 lg:col-span-7" data-reveal="0">Margin notes</h1>
+        <p class="col-span-4 text-lead text-soft sm:col-span-7 lg:col-span-7" data-reveal="1">
+          Tap an underlined word. Its note sets in the margin, tied to the word by a line. On a phone or tablet the
+          note opens under its paragraph.
+        </p>
+        <div class="col-span-4 sm:col-span-8 lg:col-span-12" data-reveal="2">
+          <button
+            type="button"
+            id="mn-all"
+            class="hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-raised px-5 text-small font-medium text-fg shadow-control transition-transform duration-150 ease-out hover:-translate-y-px active:translate-y-px"
+          >
+            <i data-lucide="panel-right-open" class="size-5" aria-hidden="true"></i>
+            <span>Open every note</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hl-grid gap-y-6 border-t border-line pt-12 pb-16" aria-labelledby="loaf-h">
+        <h2 id="loaf-h" class="col-span-4 text-heading sm:col-span-7 lg:col-span-7">Sonora country loaf</h2>
+
+        <article class="mn col-span-4 text-lead sm:col-span-7 lg:col-span-7 lg:row-start-2" data-mn>
+          <div class="mn-flow">
+            <p>
+              We feed the
+              <button type="button" class="mn-ref" aria-expanded="false" aria-controls="n-levain">
+                <span class="mn-word">levain</span></button
+              >
+              at nine the night before, then mix flour and water and let them sit through an
+              <button type="button" class="mn-ref" aria-expanded="false" aria-controls="n-autolyse">
+                <span class="mn-word">autolyse</span></button
+              >
+              while it peaks. The flour is
+              <button type="button" class="mn-ref" aria-expanded="false" aria-controls="n-sonora">
+                <span class="mn-word">Sonora wheat</span></button
+              >, stone milled in small runs, so the crumb comes out soft and a little sweet.
+            </p>
+            <aside class="mn-note" id="n-levain" aria-labelledby="t-levain" data-open="false" inert>
+              <div class="mn-inner">
+                <div class="mn-body">
+                  <p class="mn-term"><span id="t-levain">Levain</span></p>
+                  <p class="mn-text">
+                    A starter of flour, water and wild yeast, built fresh for each bake. It raises the dough and gives
+                    it a mild sour.
+                  </p>
+                  <button type="button" class="mn-close" aria-label="Close the note on levain">
+                    <i data-lucide="x" class="size-5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </aside>
+            <aside class="mn-note" id="n-autolyse" aria-labelledby="t-autolyse" data-open="false" inert>
+              <div class="mn-inner">
+                <div class="mn-body">
+                  <p class="mn-term"><span id="t-autolyse">Autolyse</span></p>
+                  <p class="mn-text">
+                    Flour and water rest together for 30 to 60 minutes before the salt and levain go in. Gluten starts
+                    to form on its own, so the dough needs less kneading.
+                  </p>
+                  <button type="button" class="mn-close" aria-label="Close the note on autolyse">
+                    <i data-lucide="x" class="size-5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </aside>
+            <aside class="mn-note" id="n-sonora" aria-labelledby="t-sonora" data-open="false" inert>
+              <div class="mn-inner">
+                <div class="mn-body">
+                  <p class="mn-term"><span id="t-sonora">Sonora wheat</span></p>
+                  <p class="mn-text">
+                    A soft white heritage wheat, grown in the Southwest since the late 1600s. Low in gluten, big on
+                    flavor.
+                  </p>
+                  <button type="button" class="mn-close" aria-label="Close the note on Sonora wheat">
+                    <i data-lucide="x" class="size-5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <p class="mt-6">
+              Each loaf is shaped by hand, set seam up in a
+              <button type="button" class="mn-ref" aria-expanded="false" aria-controls="n-banneton">
+                <span class="mn-word">banneton</span></button
+              >
+              and given a
+              <button type="button" class="mn-ref" aria-expanded="false" aria-controls="n-retard">
+                <span class="mn-word">cold retard</span></button
+              >
+              of fourteen hours. We bake at 480 in lidded pots for twenty minutes, then uncovered until the crust
+              crackles as it cools. Nine dollars a loaf, Friday and Saturday until they run out.
+            </p>
+            <aside class="mn-note" id="n-banneton" aria-labelledby="t-banneton" data-open="false" inert>
+              <div class="mn-inner">
+                <div class="mn-body">
+                  <p class="mn-term"><span id="t-banneton">Banneton</span></p>
+                  <p class="mn-text">
+                    A cane basket the shaped loaf proofs in. It holds the shape and leaves rings of flour on the crust.
+                  </p>
+                  <button type="button" class="mn-close" aria-label="Close the note on banneton">
+                    <i data-lucide="x" class="size-5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </aside>
+            <aside class="mn-note" id="n-retard" aria-labelledby="t-retard" data-open="false" inert>
+              <div class="mn-inner">
+                <div class="mn-body">
+                  <p class="mn-term"><span id="t-retard">Cold retard</span></p>
+                  <p class="mn-text">
+                    A long night in the fridge at about 38°F. Rising slows, flavor deepens and the crust bakes up
+                    blistered.
+                  </p>
+                  <button type="button" class="mn-close" aria-label="Close the note on cold retard">
+                    <i data-lucide="x" class="size-5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <svg class="mn-lines" aria-hidden="true" focusable="false"></svg>
+        </article>
+
+        <!-- The margin: four columns the notes are set in. Measured, never shown. -->
+        <div class="mn-rail hidden lg:block lg:col-span-4 lg:col-start-9 lg:row-start-2" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <!-- Column overlay (G). -->
+    <div class="hl-overlay" aria-hidden="true" hidden>
+      <div class="hl-grid">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const overlay = document.querySelector(".hl-overlay");
+
+        const HL = (window.HL = {
+          reduce,
+          toggleGrid(force) {
+            overlay.hidden = typeof force === "boolean" ? !force : !overlay.hidden;
+            return !overlay.hidden;
+          },
+        });
+
+        // G toggles the column overlay; ignored while typing or with a modifier.
+        addEventListener("keydown", (e) => {
+          if (e.key !== "g" && e.key !== "G") return;
+          if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+          if (e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+          HL.toggleGrid();
+        });
+        if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
+
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+
+        // Reveal: [data-reveal="0..n"] rises in order, 70 ms apart. Off under reduced motion.
+        if (window.Motion && !reduce) {
+          root.classList.add("hl-motion");
+          Motion.inView(
+            "[data-reveal]",
+            (el) => {
+              Motion.animate(
+                el,
+                { opacity: [0, 1], y: [16, 0] },
+                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
+              );
+            },
+            { amount: 0.15 }
+          );
+        }
+      })();
+    </script>
+    <script>
+      // MARGIN NOTES. Wide screens: notes sit in the margin rail, stack without overlapping and are tied to their
+      // word by a line that runs from under the word, through the leading, to under the note's term. Narrow screens:
+      // CSS opens them in place and this script only keeps state.
+      (() => {
+        const article = document.querySelector("[data-mn]");
+        if (!article) return;
+        const flow = article.querySelector(".mn-flow");
+        const rail = document.querySelector(".mn-rail");
+        const svg = article.querySelector(".mn-lines");
+        const allBtn = document.getElementById("mn-all");
+        const wide = matchMedia("(min-width: 1024px)");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+        const SVGNS = "http://www.w3.org/2000/svg";
+        const PAD = 12; // .mn-ref vertical padding
+
+        const notes = [...article.querySelectorAll(".mn-ref")].map((ref) => {
+          const note = document.getElementById(ref.getAttribute("aria-controls"));
+          const path = document.createElementNS(SVGNS, "path");
+          path.setAttribute("pathLength", "1");
+          svg.append(path);
+          return {
+            ref,
+            note,
+            path,
+            word: ref.querySelector(".mn-word"),
+            term: note.querySelector(".mn-term > span"),
+            open: false,
+            at: 0, // when it opened, for Escape
+            cy: null, // drawn top
+            ty: 0, // target top
+          };
+        });
+
+        // Geometry for one note, in the article's coordinates.
+        function anchorOf(n, A) {
+          const b = n.ref.getBoundingClientRect();
+          const w = n.word.getBoundingClientRect();
+          const lineBottom = b.bottom - PAD - A.top;
+          return { left: w.left - A.left, lineBottom };
+        }
+
+        let geo = null;
+        function layout() {
+          if (!wide.matches) {
+            article.style.minHeight = "";
+            for (const n of notes) {
+              n.note.style.top = "";
+              n.cy = null;
+            }
+            geo = null;
+            return;
+          }
+          const A = article.getBoundingClientRect();
+          const R = rail.getBoundingClientRect();
+          const F = flow.getBoundingClientRect();
+          const x = R.left - A.left;
+          article.style.setProperty("--mn-x", `${x}px`);
+          article.style.setProperty("--mn-w", `${R.width}px`);
+          // Each open note gets its own turn in the gutter. Lower notes turn further left, so no two lines cross.
+          geo = { x, right: R.left - A.left - 20, left: F.right - A.left + 16 };
+
+          // Each note wants its term's line to share a bottom edge with its word's line.
+          // Open notes then stack top to bottom with a gap; closed ones wait where they would open.
+          let floor = -Infinity;
+          const ordered = notes
+            .map((n) => {
+              const a = anchorOf(n, A);
+              const termH = n.term.parentElement.getBoundingClientRect().height;
+              return { n, a, termH, want: a.lineBottom - termH };
+            })
+            .sort((p, q) => p.want - q.want);
+          let bottom = F.height;
+          const openCount = ordered.filter((o) => o.n.open).length;
+          const step = Math.min(10, (geo.right - geo.left) / Math.max(1, openCount - 1));
+          let turn = 0;
+          for (const { n, a, termH, want } of ordered) {
+            n.gx = n.open ? geo.right - step * turn++ : geo.right;
+            n.a = a;
+            n.termH = termH;
+            n.ty = n.open ? Math.max(want, floor) : want;
+            if (n.open) {
+              floor = n.ty + n.note.offsetHeight + 16;
+              bottom = Math.max(bottom, n.ty + n.note.offsetHeight);
+            }
+            if (n.cy === null || !n.open) n.cy = n.ty;
+          }
+          article.style.minHeight = `${Math.ceil(bottom)}px`;
+          svg.setAttribute("width", Math.ceil(R.right - A.left));
+          svg.setAttribute("height", Math.ceil(bottom + 8));
+          draw();
+        }
+
+        function pathFor(n) {
+          const sy = n.a.lineBottom; // under the word, in the leading
+          const ey = n.cy + n.termH; // under the note's term
+          const termW = n.term.getBoundingClientRect().width;
+          const { x } = geo;
+          const gx = n.gx;
+          if (Math.abs(ey - sy) < 0.5) return `M${n.a.left} ${sy}H${x + termW}`;
+          const r = Math.min(8, Math.abs(ey - sy) / 2);
+          const dir = ey > sy ? 1 : -1;
+          return (
+            `M${n.a.left} ${sy}H${gx - r}` +
+            `Q${gx} ${sy} ${gx} ${sy + dir * r}` +
+            `V${ey - dir * r}` +
+            `Q${gx} ${ey} ${gx + r} ${ey}` +
+            `H${x + termW}`
+          );
+        }
+
+        let raf = 0;
+        let last = 0;
+        function draw() {
+          if (!geo) return;
+          for (const n of notes) {
+            n.note.style.top = `${n.cy}px`;
+            n.path.setAttribute("d", pathFor(n));
+          }
+        }
+        // Notes that get pushed by a neighbour glide to their new place; the line follows every frame.
+        function tick(t) {
+          const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+          last = t;
+          const k = reduce.matches ? 1 : 1 - Math.exp(-dt / 0.09);
+          let moving = false;
+          for (const n of notes) {
+            const d = n.ty - n.cy;
+            if (Math.abs(d) > 0.4) {
+              n.cy += d * k;
+              moving = true;
+            } else n.cy = n.ty;
+          }
+          draw();
+          raf = moving ? requestAnimationFrame(tick) : 0;
+          if (!moving) last = 0;
+        }
+        function settle() {
+          if (!raf && geo) raf = requestAnimationFrame(tick);
+        }
+
+        function set(n, open) {
+          if (n.open === open) return;
+          n.open = open;
+          n.at = open ? performance.now() : 0;
+          n.ref.setAttribute("aria-expanded", String(open));
+          n.note.dataset.open = String(open);
+          n.path.dataset.open = String(open);
+          n.note.inert = !open;
+        }
+        function update() {
+          layout();
+          settle();
+          const anyClosed = notes.some((n) => !n.open);
+          allBtn.querySelector("span").textContent = anyClosed ? "Open every note" : "Close every note";
+        }
+
+        for (const n of notes) {
+          n.ref.addEventListener("click", () => {
+            set(n, !n.open);
+            update();
+          });
+          n.note.querySelector(".mn-close").addEventListener("click", () => {
+            set(n, false);
+            update();
+            n.ref.focus();
+          });
+        }
+        allBtn.addEventListener("click", () => {
+          const open = notes.some((n) => !n.open);
+          notes.forEach((n, i) => setTimeout(() => (set(n, open), update()), reduce.matches ? 0 : i * 90));
+        });
+        addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          const latest = notes.filter((n) => n.open).sort((p, q) => q.at - p.at)[0];
+          if (!latest) return;
+          const inside = latest.note.contains(document.activeElement);
+          set(latest, false);
+          update();
+          if (inside) latest.ref.focus();
+        });
+
+        // A resize moves every note straight to its new place; gliding is only for a neighbour opening.
+        new ResizeObserver(() => {
+          layout();
+          for (const n of notes) n.cy = n.ty;
+          draw();
+        }).observe(flow);
+        wide.addEventListener("change", () => update());
+        document.fonts?.ready.then(() => {
+          // Open the first note so the idea shows on the first screen.
+          setTimeout(() => (set(notes[0], true), update()), reduce.matches ? 0 : 500);
+        });
+        update();
+        window.MN = { notes, layout, set, update };
+      })();
+    </script>
+  </body>
+</html>
