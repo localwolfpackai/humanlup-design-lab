@@ -6,6 +6,35 @@ Made by Anthony Lupo · [humanlup.com](https://humanlup.com) · X [@humanlup](ht
 
 Live: [humanlup-design-lab.vercel.app](https://humanlup-design-lab.vercel.app). Start at `showcase/index.html`. It flips through all of them.
 
+<p>
+  <img src="_readme/showcase-desktop.jpg" alt="The showcase on a laptop: the piece Grow, its big blue title, a screenshot of the page with drawn flowers, a one-line caption, an Open it button and the number 24." width="68%">
+  <img src="_readme/showcase-mobile.jpg" alt="The same showcase card on a phone, stacked: title, screenshot, caption, Open it button, then the number between back and next arrows." width="26%">
+</p>
+
+## Run it
+
+Nothing to install. From the repo folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/showcase/. Any piece also works if you double-click its `index.html`.
+
+## Where it lives
+
+Vercel serves the repo as a static site. Every push to `main` goes live at [humanlup-design-lab.vercel.app](https://humanlup-design-lab.vercel.app), and every pull request gets its own preview link. `vercel.json` sends the root address to `/showcase/`.
+
+## Check it
+
+```bash
+python3 _tools/check.py
+```
+
+It looks for broken local links, missing alt text, pages without a language or viewport tag, and pieces missing from this README or the showcase. It prints PASS or a list of what to fix. Standard Python, nothing to install.
+
+For agents working here: `AGENTS.md` has the rules. `DESIGN.md` has the look and where the colors live.
+
 ## The pieces
 
 | Lab | Name | What it is |
@@ -53,6 +82,8 @@ Live: [humanlup-design-lab.vercel.app](https://humanlup-design-lab.vercel.app). 
 - `_social/` wide cards, all captions in one file, and `card.js`, which makes the cards.
 - `_video/` `clip.js` makes a 1080 × 1920 clip of any piece with the HumanLup outro. `VIDEO-PROMPT.md` is the prompt that runs it.
 - `_tools/meta.py` stamps author and share tags into every page. Run it with a site address once the pages have a home.
+- `_tools/check.py` the check to run before a push.
+- `_readme/` the screenshots on this page.
 
 ## How these were made
 
