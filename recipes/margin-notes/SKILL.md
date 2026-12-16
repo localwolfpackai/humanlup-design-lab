@@ -25,7 +25,7 @@ A recipe, not a Lab. `index.html` beside this file is a bare demo on the HumanLu
 8. **Lines never cross.** Give each open note its own turn point, from the right edge of the gutter (rail left minus 20 px) stepping left 10 px per note, top to bottom. Lower notes turn further left. A line's lower run starts right of every later line's turn, and its upper run stops left of every earlier line's turn.
 9. **Draw, then set.** The path uses `stroke-dasharray: 1`. It goes from `stroke-dashoffset: 1` to `0` over 420 ms on `cubic-bezier(.16, 1, .3, 1)`. The note fades and slides 8 px in from the left after a 260 ms delay, so the line arrives first. On close the line retracts in 200 ms and the note fades at once.
 10. **Neighbours glide.** When a note opens above others and pushes them down, ease each note's drawn top toward its target with `cy += (ty - cy) * (1 - exp(-dt / 0.09))` in one `requestAnimationFrame` loop. Redraw its path every frame and stop the loop when everything is within half a pixel.
-11. **Keep it current.** Lay out again from a `ResizeObserver` on the text block, on `document.fonts.ready`, and when the 1024 px query changes. State lives in `data-open` and `aria-expanded`, so it survives a switch between phone and desktop.
+11. **Keep it current.** Lay out again from a `ResizeObserver` on the text block, on `document.fonts.ready`, and when the 1024 px query changes. On a resize, set every note straight to its new place (drawn top equals target) and redraw. Gliding is only for a neighbour opening, and a stale drawn top makes notes overlap when the margin narrows. State lives in `data-open` and `aria-expanded`, so it survives a switch between phone and desktop.
 
 ## Rules
 
@@ -44,5 +44,6 @@ A recipe, not a Lab. `index.html` beside this file is a bare demo on the HumanLu
 - At 390 and 800: notes open in place under their paragraph and the rail is hidden.
 - Keyboard: Tab reaches each word and each open note's close button, never a closed note. Enter opens, the close button returns focus to the word, Escape closes the latest.
 - Resize 1440 to 390 to 1440 with a note open: it stays open and goes back beside its word.
+- With every note open, resize 1440 to 1100 to 1024: notes still never overlap and every line still ends under its own title.
 - Reduced motion: the stroke is fully drawn at once and the notes are in place.
 - Press G: the notes sit in columns 9 to 12 and the lines turn in column 8 and the gutter beside it.

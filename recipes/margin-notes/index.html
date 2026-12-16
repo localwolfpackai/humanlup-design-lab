@@ -790,7 +790,12 @@
           if (inside) latest.ref.focus();
         });
 
-        new ResizeObserver(() => layout()).observe(flow);
+        // A resize moves every note straight to its new place; gliding is only for a neighbour opening.
+        new ResizeObserver(() => {
+          layout();
+          for (const n of notes) n.cy = n.ty;
+          draw();
+        }).observe(flow);
         wide.addEventListener("change", () => update());
         document.fonts?.ready.then(() => {
           // Open the first note so the idea shows on the first screen.
