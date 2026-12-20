@@ -23,7 +23,7 @@ description: Pour a liquid down the page on a 2D canvas, timed to a real process
 ## The technique
 
 1. **A process curve.** Map normalized time `u` (0 to 1) to flow `f(u)`: near zero during pre-infusion (`u < 0.1`), a smoothstep up to full by `0.28`, then thinning by 38 percent over the second half. Precompute the integral of `f` so grams follow `out * f * dt / (∫f * D)` and the pour stops at exactly the target weight.
-2. **Shot time from one dial.** `T = 28 + (9 - grind) * 3.5` seconds. The visual duration is `D = 1.1 + 0.2 T`, so a slow shot also looks slow. The counter shows `u * T`, the real seconds.
+2. **Shot time from one dial.** `T = 28 + (9 - grind) * 3.5` seconds, with the dial held to 3 to 14 (49 s at the fine end, 10.5 s at the coarse end) so the time never reaches zero. The visual duration is `D = 1.1 + 0.2 T`, so a slow shot also looks slow. The counter shows `u * T`, the real seconds.
 3. **Color from the same clock.** Five stops from ristretto `#1e0e07` through hazel to blonde `#cc9e62`. A skew `k = clamp((28 - T) / 7, -1, 1)` moves the curve: fast shots (`k > 0`) blonde early and pour wider; slow shots (`k < 0`) stay dark and thin. Multiply each slice by `1 + 0.42 (noise(i * 0.19) - 0.5) + 0.16 (noise(i * 1.3) - 0.5)` for the striping.
 4. **Emit slices.** Every frame push `{y: -8, v: 90, color, width, on, mass}` at the spout. While `f < 0.12`, emit only every ninth frame and mark it `on: false`: those draw as beads, not rope.
 5. **Fall and thin.** `v += 2200 dt; y += v dt`. Half-width is `w * (90 / v)^0.25 * 0.62`, so the rope is widest at the spout and narrows as it speeds up.
@@ -44,7 +44,7 @@ description: Pour a liquid down the page on a 2D canvas, timed to a real process
 ## Checks
 
 - Real browser at 390, 800 and 1440: console clean, no sideways scroll at 360, every control 44 px or more.
-- Load: the first shot pours at grind 11 and lands "Sour, 21 seconds." Set grind to 10, pull: "Sour, 24.5 seconds." Set grind to 9, pull: "That's the one." with 28 s. Two finer than that: "Bitter, 35 seconds."
+- Load: the first shot pours at grind 11 and lands "Sour, 21 seconds." Set grind to 10, pull: "Sour, 24.5 seconds." Set grind to 9, pull: "That's the one." with 28 s. Two finer than that: "Bitter, 35 seconds." The dial stops at 3 (49 s) and 14 (10.5 s).
 - Stream x sits in the gutter between columns 7 and 8 at 1440 (press G mid-pour).
 - At 800 and 390 the stream starts under the nav, not across "How it works" or "Bag".
 - Reduced motion: the verdict lands with no pour and the next pull still works.

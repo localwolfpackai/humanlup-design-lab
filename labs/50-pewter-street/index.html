@@ -547,6 +547,9 @@
 
         /* ---------- The shot ---------- */
         // Grind 9 lands in 28 s. Each step finer adds 3.5 s; each step coarser takes it away.
+        // The dial runs 3 to 14: a 49 s choke at one end, a 10.5 s gusher at the other.
+        const GMIN = 3,
+          GMAX = 14;
         const TARGET = { dose: 18, out: 36, lo: 26, hi: 30 };
         const shotTime = (g) => 28 + (9 - g) * 3.5;
         const shots = [];
@@ -567,10 +570,10 @@
         };
 
         function setGrind(g) {
-          grind = Math.max(1, Math.min(20, g));
+          grind = Math.max(GMIN, Math.min(GMAX, g));
           els.grind.textContent = grind;
-          els.finer.disabled = grind <= 1;
-          els.coarser.disabled = grind >= 20;
+          els.finer.disabled = grind <= GMIN;
+          els.coarser.disabled = grind >= GMAX;
         }
         els.finer.onclick = () => setGrind(grind - 1);
         els.coarser.onclick = () => setGrind(grind + 1);
