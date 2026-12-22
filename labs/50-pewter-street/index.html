@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Pewter Street · Espresso that's right by the third shot</title>
+    <meta
+      name="description"
+      content="Pewter Street roasts espresso in Worcester. Every bag ships with its recipe and a grind to start from, and a person writes back with the one thing to change. Bags $21, or $18 every two weeks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap"
+    />
+
+    <script>
+      (() => {
+        const warn = console.warn;
+        console.warn = (...a) => {
+          if (typeof a[0] === "string" && a[0].startsWith("The browser build of Tailwind CSS")) return;
+          warn.apply(console, a);
+        };
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-*: initial;
+        --text-*: initial;
+        --font-*: initial;
+        --radius-*: initial;
+        --breakpoint-*: initial;
+
+        --breakpoint-sm: 40rem;
+        --breakpoint-lg: 64rem;
+
+        --spacing: 4px;
+
+        /* HUMANLUP: studio frame only (overlay). */
+        --color-accent: #2b44c7;
+        --color-white: #ffffff;
+
+        /* BRAND: Pewter Street. Crema paper, dark roast ink, a copper for focus. The shot itself is live. */
+        --color-bg: #efe5d6;
+        --color-raised: #faf5ec;
+        --color-fg: #21150e;
+        --color-soft: #5e4a3c;
+        --color-line: #d9c9b3;
+        --color-tint: #e6d8c4;
+        --color-brand: #21150e;
+        --color-on-brand: #f7efe3;
+        --color-copper: #9c4a1c;
+        --font-display: "Young Serif", Georgia, serif;
+        --font-body: "Figtree", system-ui, sans-serif;
+        --font-sans: "Figtree", system-ui, sans-serif;
+
+        --text-caption: 12px;
+        --text-caption--line-height: 1.5;
+        --text-small: 14px;
+        --text-small--line-height: 1.5;
+        --text-body: 16px;
+        --text-body--line-height: 1.55;
+        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
+        --text-lead--line-height: 1.45;
+        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
+        --text-title--line-height: 1.25;
+        --text-title--letter-spacing: -0.01em;
+        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
+        --text-heading--line-height: 1.1;
+        --text-heading--letter-spacing: -0.02em;
+        --text-headline: clamp(36px, 6vw, 52px);
+        --text-headline--line-height: 1;
+        --text-headline--letter-spacing: -0.03em;
+        --text-display: clamp(44px, 8vw, 76px);
+        --text-display--line-height: 0.98;
+        --text-display--letter-spacing: -0.03em;
+        --text-poster: clamp(64px, 14vw, 184px);
+        --text-poster--line-height: 0.86;
+        --text-poster--letter-spacing: -0.045em;
+
+        --radius-xs: 2px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+
+        --shadow-control: 0 0 0 1px #21150e1f, 0 2px 3px 0 #21150e12, inset 0 2px 0 0 #ffffff99;
+        --shadow-card: 0 0 0 1px #21150e14, 0 0 20px 0 #21150e08, 0 36px 28px 0 #21150e06, 0 4px 5px 0 #21150e10;
+
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @layer base {
+        :root {
+          --cols: 4;
+          --gutter: 16px;
+          --margin: 20px;
+          --maxw: 1280px;
+        }
+        @media (min-width: 640px) {
+          :root {
+            --cols: 8;
+            --gutter: 20px;
+            --margin: 32px;
+          }
+        }
+        @media (min-width: 1024px) {
+          :root {
+            --cols: 12;
+            --gutter: 24px;
+            --margin: 48px;
+          }
+        }
+        html {
+          -webkit-text-size-adjust: 100%;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+        }
+        html,
+        body {
+          overflow-x: clip;
+        }
+        body {
+          margin: 0;
+          background: var(--color-bg);
+          color: var(--color-fg);
+          font-family: var(--font-body);
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+        }
+        h1,
+        h2,
+        h3 {
+          font-family: var(--font-display);
+          font-weight: 400;
+          text-wrap: balance;
+        }
+        p {
+          text-wrap: pretty;
+        }
+        :focus-visible {
+          outline: 2px solid var(--color-copper);
+          outline-offset: 3px;
+        }
+        ::selection {
+          background: var(--color-fg);
+          color: var(--color-on-brand);
+        }
+        .hl-grid > * {
+          grid-column: 1 / -1;
+          min-width: 0;
+        }
+        .hl-motion [data-reveal] {
+          opacity: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+          }
+        }
+      }
+
+      @layer components {
+        .hl-grid {
+          display: grid;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          column-gap: var(--gutter);
+          width: 100%;
+          max-width: calc(var(--maxw) + 2 * var(--margin));
+          margin-inline: auto;
+          padding-inline: var(--margin);
+          box-sizing: border-box;
+        }
+        .hl-sub {
+          display: grid;
+          grid-template-columns: subgrid;
+          column-gap: var(--gutter);
+        }
+        .hl-bleed {
+          grid-column: 1 / -1;
+          width: 100vw;
+          margin-inline: calc(50% - 50vw);
+        }
+        .hl-hit {
+          min-height: 44px;
+          min-width: 44px;
+        }
+        .hl-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 2147483000;
+          pointer-events: none;
+        }
+        .hl-overlay[hidden] {
+          display: none;
+        }
+        .hl-overlay .hl-grid {
+          height: 100%;
+        }
+        .hl-overlay .hl-grid > span {
+          grid-column: auto;
+          height: 100%;
+          background: color-mix(in oklch, var(--color-accent) 9%, transparent);
+          box-shadow:
+            inset 1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent),
+            inset -1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent);
+        }
+        .hl-overlay .hl-grid > span:nth-child(n + 5) {
+          display: none;
+        }
+        @media (min-width: 640px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 5) {
+            display: block;
+          }
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: none;
+          }
+        }
+        @media (min-width: 1024px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: block;
+          }
+        }
+
+        /* Pewter Street */
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          min-height: 44px;
+          padding-inline: 20px;
+          border-radius: var(--radius-md);
+          font-size: var(--text-small);
+          font-weight: 600;
+          white-space: nowrap;
+          transition:
+            transform 140ms var(--ease-out),
+            background-color 140ms var(--ease-out),
+            opacity 200ms var(--ease-out);
+        }
+        .btn:hover {
+          transform: translateY(-1px);
+        }
+        .btn:active {
+          transform: translateY(1px);
+        }
+        .btn-dark {
+          background: var(--color-brand);
+          color: var(--color-on-brand);
+          box-shadow: 0 2px 3px #21150e24;
+        }
+        .btn-quiet {
+          background: var(--color-raised);
+          color: var(--color-fg);
+          box-shadow: var(--shadow-control);
+        }
+        .btn[disabled] {
+          opacity: 0.5;
+          cursor: default;
+          transform: none;
+        }
+        .tab {
+          font-variant-numeric: tabular-nums;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top">
+      <!-- Hero: the canvas covers it; the shot pours down the gap between the words and the counter. -->
+      <section class="hl-grid" aria-label="Pewter Street">
+        <div id="hero" class="hl-bleed relative isolate">
+          <canvas id="pour" class="pointer-events-none absolute inset-0 -z-10 block size-full" aria-hidden="true"></canvas>
+
+          <nav class="hl-grid items-center pt-4 lg:pt-6" aria-label="Main">
+            <a href="#top" class="hl-hit col-span-2 inline-flex items-center self-center font-display text-title sm:col-span-3"
+              >Pewter Street</a
+            >
+            <div class="col-span-2 flex items-center justify-end gap-2 sm:col-span-5 lg:col-span-9 lg:gap-6">
+              <a href="#coffees" class="hl-hit hidden items-center text-small font-medium sm:inline-flex">Coffees</a>
+              <a href="#replies" class="hl-hit hidden items-center text-small font-medium sm:inline-flex">How it works</a>
+              <a href="#subscribe" class="hl-hit hidden items-center text-small font-medium lg:inline-flex">Subscribe</a>
+              <a href="#bag" id="bagLink" class="hl-hit inline-flex items-center gap-2 text-small font-medium">
+                <i data-lucide="shopping-bag" class="size-5" aria-hidden="true"></i>
+                Bag
+                <span id="bagCount" class="tab inline-grid min-w-6 place-items-center rounded-full bg-fg px-2 text-caption font-semibold text-on-brand">0</span>
+              </a>
+            </div>
+          </nav>
+
+          <div id="stage" class="hl-grid">
+            <div
+              class="col-span-3 row-start-1 flex flex-col justify-center pt-12 pb-12 sm:col-span-5 lg:col-span-6 lg:min-h-[calc(100svh-180px)] lg:py-16"
+            >
+              <h1 class="text-display" data-reveal="0">Your third shot is the good one.</h1>
+              <p class="mt-6 max-w-[34ch] text-lead text-soft" data-reveal="1">
+                Espresso roasted on Pewter Street in Worcester. Every bag ships with its recipe and a grind to start
+                from. Tell us how a shot tasted and we'll tell you the one thing to change.
+              </p>
+            </div>
+
+            <div
+              id="spout"
+              aria-hidden="true"
+              class="col-span-1 col-start-4 row-start-1 sm:col-span-3 sm:col-start-6 lg:col-span-2 lg:col-start-7"
+            ></div>
+
+            <aside
+              id="counter"
+              class="row-start-3 mt-8 mb-16 rounded-lg bg-raised p-6 shadow-card sm:col-span-6 sm:col-start-3 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:my-0 lg:self-center"
+              aria-labelledby="pull-h"
+              data-reveal="2"
+            >
+              <h2 id="pull-h" class="text-title">Harbor Blend</h2>
+              <p class="mt-1 text-small text-soft">
+                Roasted <span id="roasted">Tuesday</span>. Pull it from day 5 to day 30.
+              </p>
+              <p class="mt-4 text-body">18 g in, 36 g out, 26 to 30 seconds.</p>
+
+              <div class="mt-6 flex items-center justify-between gap-3" role="group" aria-label="Grind setting">
+                <button type="button" id="finer" class="btn btn-quiet px-4">
+                  <i data-lucide="minus" class="size-4" aria-hidden="true"></i>
+                  Finer
+                </button>
+                <p class="text-center leading-none">
+                  <span class="block text-caption text-soft">Grind</span>
+                  <output id="grind" class="tab block font-sans text-heading font-semibold" aria-live="polite">11</output>
+                </p>
+                <button type="button" id="coarser" class="btn btn-quiet px-4">
+                  Coarser
+                  <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <button type="button" id="pull" class="btn btn-dark mt-4 w-full">
+                <i data-lucide="coffee" class="size-5" aria-hidden="true"></i>
+                Pull a shot
+              </button>
+
+              <div class="mt-6 border-t border-line pt-4">
+                <p class="tab flex justify-between text-small text-soft" aria-hidden="true">
+                  <span><span id="clock">0.0</span> seconds</span>
+                  <span><span id="grams">0.0</span> g out</span>
+                </p>
+                <div aria-live="polite" class="min-h-28">
+                  <p id="verdict" class="mt-3 font-display text-title">A fresh bag.</p>
+                  <p id="advice" class="mt-1 text-small text-soft">Start at grind 11 and stop the shot at 36 g.</p>
+                </div>
+                <button type="button" id="apply" class="btn btn-quiet mt-4" hidden>Set grind to 10</button>
+                <ol id="log" class="mt-4 flex flex-col gap-1 text-caption text-soft" aria-label="Shots from this bag"></ol>
+              </div>
+            </aside>
+
+            <!-- The cup level: the one place the page runs edge to edge. -->
+            <div id="floor" class="hl-bleed row-start-2 h-16 lg:h-24" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="coffees" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="coffees-h">
+        <div class="col-span-4 sm:col-span-6 lg:col-span-4" data-reveal="0">
+          <h2 id="coffees-h" class="text-headline">Two coffees, each with its recipe.</h2>
+          <p class="mt-4 text-body text-soft">
+            Printed on the bag, under the roast date. It's where we landed on the same grinders most of you have.
+          </p>
+        </div>
+        <ul class="hl-sub col-span-4 gap-y-12 sm:col-span-8 lg:col-span-7 lg:col-start-6">
+          <li class="hl-sub col-span-4 gap-y-4 border-t border-fg pt-6 sm:col-span-8 lg:col-span-7" data-reveal="1">
+            <div class="col-span-4 sm:col-span-3 lg:col-span-3">
+              <h3 class="text-heading">Harbor Blend</h3>
+              <p class="mt-2 text-small text-soft">Brazil and Colombia. Cocoa, orange peel, brown sugar.</p>
+            </div>
+            <div class="col-span-4 sm:col-span-5 lg:col-span-4">
+              <p class="text-title font-display">18 in, 36 out, 27 seconds at 93°C.</p>
+              <p class="mt-2 text-small text-soft">Start at grind 11 on most home burr grinders. Good with milk.</p>
+              <div class="mt-4 flex flex-wrap items-center gap-4">
+                <button type="button" class="btn btn-dark" data-add="Harbor Blend">
+                  <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
+                  Add 12 oz, $21
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="hl-sub col-span-4 gap-y-4 border-t border-fg pt-6 sm:col-span-8 lg:col-span-7" data-reveal="2">
+            <div class="col-span-4 sm:col-span-3 lg:col-span-3">
+              <h3 class="text-heading">Kibira</h3>
+              <p class="mt-2 text-small text-soft">Washed, from the Kibira hills in Burundi. Red currant, honey, black tea.</p>
+            </div>
+            <div class="col-span-4 sm:col-span-5 lg:col-span-4">
+              <p class="text-title font-display">18 in, 40 out, 29 seconds at 94°C.</p>
+              <p class="mt-2 text-small text-soft">
+                Start at grind 9. It runs a little longer than the blend, so give it the extra 4 g.
+              </p>
+              <div class="mt-4 flex flex-wrap items-center gap-4">
+                <button type="button" class="btn btn-dark" data-add="Kibira">
+                  <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
+                  Add 12 oz, $24
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="replies" class="hl-grid gap-y-8 border-t border-line py-16 lg:py-24" aria-labelledby="replies-h">
+        <div class="col-span-4 sm:col-span-5 lg:col-span-5" data-reveal="0">
+          <h2 id="replies-h" class="text-headline">Tell us how it tasted.</h2>
+          <p class="mt-4 text-body text-soft">
+            Reply to the email your bag ships with, or text 508-555-0144. Someone on the roasting floor writes back,
+            most days within the hour. One change at a time, never three.
+          </p>
+        </div>
+        <ol class="hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-6 lg:col-start-7">
+          <li class="col-span-4 sm:col-span-8 lg:col-span-6" data-reveal="1">
+            <p class="text-small text-soft">Dana, Somerville</p>
+            <p class="mt-1 text-lead">"Sour, and it ran out in 21 seconds."</p>
+            <p class="mt-3 border-l-2 border-copper pl-4 font-display text-title">One step finer. Change nothing else.</p>
+          </li>
+          <li class="col-span-4 sm:col-span-8 lg:col-span-6" data-reveal="2">
+            <p class="text-small text-soft">Marcus, Providence</p>
+            <p class="mt-1 text-lead">"Bitter, 33 seconds, the crema went dark and spotty."</p>
+            <p class="mt-3 border-l-2 border-copper pl-4 font-display text-title">One step coarser, same dose.</p>
+          </li>
+          <li class="col-span-4 sm:col-span-8 lg:col-span-6" data-reveal="3">
+            <p class="text-small text-soft">Priya, Worcester</p>
+            <p class="mt-1 text-lead">"28 seconds and it tastes like orange peel."</p>
+            <p class="mt-3 border-l-2 border-copper pl-4 font-display text-title">
+              That's the one. Write grind 9 on the bag.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="bg-fg text-on-brand">
+      <section id="subscribe" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="subscribe-h">
+        <h2 id="subscribe-h" class="col-span-4 text-display sm:col-span-7 lg:col-span-7" data-reveal="0">
+          A fresh bag every two weeks.
+        </h2>
+        <div class="col-span-4 sm:col-span-6 lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal="1">
+          <p class="text-lead">
+            $18 a bag instead of $21, shipped the day after we roast. Your recipe comes with every one, adjusted if
+            you've told us your grinder.
+          </p>
+          <p class="mt-4 text-small opacity-80">Skip a delivery or stop from any email.</p>
+          <button
+            type="button"
+            id="sub"
+            class="btn mt-6 bg-on-brand text-fg"
+            data-add="Harbor Blend, every two weeks"
+          >
+            <i data-lucide="repeat" class="size-4" aria-hidden="true"></i>
+            Start a subscription
+          </button>
+        </div>
+      </section>
+      </div>
+
+      <section id="visit" class="hl-grid gap-y-6 py-16 lg:py-24" aria-labelledby="visit-h">
+        <h2 id="visit-h" class="col-span-4 text-headline sm:col-span-5 lg:col-span-5" data-reveal="0">
+          Or bring your basket to the counter.
+        </h2>
+        <div class="col-span-4 sm:col-span-6 lg:col-span-5 lg:col-start-7" data-reveal="1">
+          <p class="text-lead">44 Pewter Street, Worcester, Massachusetts. Wednesday to Sunday, 7 to 2.</p>
+          <p class="mt-4 text-body text-soft">
+            Bring your portafilter basket and a half bag. We'll pull on our grinder and yours side by side and write
+            your number down before you leave. We roast Monday and Thursday mornings, so the room smells like it.
+          </p>
+          <p id="bag" class="mt-6 text-small text-soft" aria-live="polite">Your bag is empty.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hl-grid border-t border-line py-8">
+      <a href="https://humanlup.com" class="hl-hit inline-flex items-center text-caption text-soft hover:text-fg">Built by Lupo</a>
+    </footer>
+
+    <div class="hl-overlay" aria-hidden="true" hidden>
+      <div class="hl-grid">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const mq = matchMedia("(prefers-reduced-motion: reduce)");
+        let reduce = mq.matches;
+        const overlay = document.querySelector(".hl-overlay");
+        const HL = (window.HL = {
+          toggleGrid(force) {
+            overlay.hidden = typeof force === "boolean" ? !force : !overlay.hidden;
+            return !overlay.hidden;
+          },
+        });
+        addEventListener("keydown", (e) => {
+          if (e.key !== "g" && e.key !== "G") return;
+          if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+          if (e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+          HL.toggleGrid();
+        });
+        if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+        if (window.Motion && !reduce) {
+          root.classList.add("hl-motion");
+          Motion.inView(
+            "[data-reveal]",
+            (el) => {
+              Motion.animate(
+                el,
+                { opacity: [0, 1], y: [16, 0] },
+                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
+              );
+            },
+            { amount: 0.15 }
+          );
+        }
+
+        /* ---------- Bag ---------- */
+        const bag = [];
+        const bagCount = document.getElementById("bagCount");
+        const bagLine = document.getElementById("bag");
+        document.querySelectorAll("[data-add]").forEach((b) => {
+          b.addEventListener("click", () => {
+            bag.push(b.dataset.add);
+            bagCount.textContent = bag.length;
+            bagLine.textContent = `In your bag: ${bag.join(", ")}.`;
+            if (window.Motion && !reduce) Motion.animate(bagCount, { scale: [1, 1.25, 1] }, { duration: 0.32 });
+          });
+        });
+
+        /* ---------- Roast date: five days ago ---------- */
+        const r = new Date(Date.now() - 5 * 864e5);
+        document.getElementById("roasted").textContent = r.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+        /* ---------- The shot ---------- */
+        // Grind 9 lands in 28 s. Each step finer adds 3.5 s; each step coarser takes it away.
+        // The dial runs 3 to 14: a 49 s choke at one end, a 10.5 s gusher at the other.
+        const GMIN = 3,
+          GMAX = 14;
+        const TARGET = { dose: 18, out: 36, lo: 26, hi: 30 };
+        const shotTime = (g) => 28 + (9 - g) * 3.5;
+        const shots = [];
+        let grind = 11;
+
+        const $ = (id) => document.getElementById(id);
+        const els = {
+          grind: $("grind"),
+          finer: $("finer"),
+          coarser: $("coarser"),
+          pull: $("pull"),
+          clock: $("clock"),
+          grams: $("grams"),
+          verdict: $("verdict"),
+          advice: $("advice"),
+          apply: $("apply"),
+          log: $("log"),
+        };
+
+        function setGrind(g) {
+          grind = Math.max(GMIN, Math.min(GMAX, g));
+          els.grind.textContent = grind;
+          els.finer.disabled = grind <= GMIN;
+          els.coarser.disabled = grind >= GMAX;
+        }
+        els.finer.onclick = () => setGrind(grind - 1);
+        els.coarser.onclick = () => setGrind(grind + 1);
+
+        function read(T) {
+          const s = T.toFixed(1).replace(/\.0$/, "");
+          if (T < TARGET.lo)
+            return {
+              verdict: `Sour, ${s} seconds.`,
+              advice: `Water ran through too fast to pull out the sweetness. Go one step finer and change nothing else.`,
+              next: grind - 1,
+              taste: "sour",
+            };
+          if (T > TARGET.hi)
+            return {
+              verdict: `Bitter, ${s} seconds.`,
+              advice: `Slow shots drift bitter. Go one step coarser and keep the dose the same.`,
+              next: grind + 1,
+              taste: "bitter",
+            };
+          return {
+            verdict: "That's the one.",
+            advice: `Grind ${grind}: 18 g in, 36 g out in ${s} seconds. Write it on the bag. It holds until the beans are a month old.`,
+            next: null,
+            taste: "right",
+          };
+        }
+
+        function logShot(T, res) {
+          shots.push({ g: grind, T, taste: res.taste });
+          els.log.innerHTML = "";
+          shots.slice(-3).forEach((s, i, arr) => {
+            const li = document.createElement("li");
+            const n = shots.length - arr.length + i + 1;
+            li.textContent = `Shot ${n}, grind ${s.g}: ${s.taste}, ${s.T.toFixed(1).replace(/\.0$/, "")} s`;
+            els.log.append(li);
+          });
+        }
+
+        els.apply.onclick = () => {
+          setGrind(Number(els.apply.dataset.g));
+          els.apply.hidden = true;
+          els.pull.focus();
+        };
+
+        /* ---------- Canvas ---------- */
+        const hero = $("hero");
+        const cv = $("pour");
+        const ctx = cv.getContext("2d");
+        const spoutEl = $("spout");
+        const floorEl = $("floor");
+        let W = 0,
+          H = 0,
+          dpr = 1,
+          sx = 0,
+          floorTop = 0,
+          floorH = 0,
+          fadeTop = 0;
+
+        function measure() {
+          const hr = hero.getBoundingClientRect();
+          dpr = Math.min(2, devicePixelRatio || 1);
+          W = hr.width;
+          H = hr.height;
+          cv.width = Math.round(W * dpr);
+          cv.height = Math.round(H * dpr);
+          const sr = spoutEl.getBoundingClientRect();
+          sx = sr.left - hr.left + sr.width / 2;
+          const fr = floorEl.getBoundingClientRect();
+          floorTop = fr.top - hr.top;
+          floorH = fr.height;
+          // If the stream would cross a nav link (phones, tablets), start it under the nav.
+          fadeTop = 0;
+          document.querySelectorAll('nav[aria-label="Main"] a').forEach((a) => {
+            const br = a.getBoundingClientRect();
+            if (br.width && sx > br.left - 16 && sx < br.right + 16) fadeTop = Math.max(fadeTop, br.bottom - hr.top + 12);
+          });
+          if (!running) draw(performance.now());
+        }
+
+        // Smooth 1D value noise for the striping.
+        const NOISE = Array.from({ length: 256 }, (_, i) => {
+          const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+          return x - Math.floor(x);
+        });
+        const noise = (x) => {
+          const i = Math.floor(x),
+            f = x - i,
+            u = f * f * (3 - 2 * f);
+          return NOISE[i & 255] * (1 - u) + NOISE[(i + 1) & 255] * u;
+        };
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+        const smooth = (a, b, x) => {
+          const t = clamp((x - a) / (b - a), 0, 1);
+          return t * t * (3 - 2 * t);
+        };
+
+        // Color over the shot: ristretto dark, then hazel, then the stripes, then blonde.
+        const STOPS = [
+          [0, [30, 14, 7]],
+          [0.28, [66, 30, 12]],
+          [0.52, [112, 56, 22]],
+          [0.78, [160, 98, 48]],
+          [1, [204, 158, 98]],
+        ];
+        function shotColor(u, k) {
+          // k > 0: a fast, sour shot (pale early). k < 0: slow and bitter (stays dark).
+          let v = k > 0 ? clamp(u + 0.28 * k, 0, 1) : clamp(u * (1 + 0.45 * k), 0, 1);
+          let i = 0;
+          while (i < STOPS.length - 2 && v > STOPS[i + 1][0]) i++;
+          const [a, ca] = STOPS[i],
+            [b, cb] = STOPS[i + 1];
+          const t = (v - a) / (b - a);
+          const c = ca.map((x, j) => lerp(x, cb[j], t));
+          const dim = k < 0 ? 1 + 0.18 * k : 1 + 0.06 * k;
+          return c.map((x) => x * dim);
+        }
+        // Flow over the shot: drips during pre-infusion, a steady rope, then it thins.
+        const flow = (u) => smooth(0.1, 0.28, u) * (1 - 0.38 * smooth(0.55, 1, u)) + (u < 0.28 ? 0.02 : 0);
+        const FLOW_INT = (() => {
+          let s = 0;
+          for (let i = 0; i < 1000; i++) s += flow((i + 0.5) / 1000) / 1000;
+          return s;
+        })();
+
+        const G = 2200,
+          V0 = 90;
+        let parts = []; // {y, v, c, w, on, m, seed}
+        let shot = null; // {T, D, t0, k, grams, emitted, done, res}
+        let pool = { g: 0, c: [80, 40, 16], cm: 0, show: 0, crema: [200, 150, 90] };
+        let running = false;
+        let last = 0;
+        let ripple = 0;
+
+        function rgb(c, a = 1) {
+          return `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+        }
+
+        function startShot() {
+          if (shot && !shot.done) return;
+          const T = shotTime(grind);
+          const k = clamp((28 - T) / 7, -1, 1);
+          shot = {
+            T,
+            k,
+            D: reduce ? 0 : 1.1 + T * 0.2,
+            t: 0,
+            done: false,
+            drain: pool.g > 0 && !reduce ? 0.4 : 0,
+            grams: 0,
+            idx: 0,
+            res: read(T),
+          };
+          els.pull.disabled = true;
+          els.finer.disabled = els.coarser.disabled = true;
+          els.apply.hidden = true;
+          els.verdict.textContent = "Pulling.";
+          els.advice.textContent = `Grind ${grind}. Stopping at 36 g.`;
+          if (reduce) {
+            pool = { g: TARGET.out, c: shotColor(0.62, k), cm: TARGET.out, show: 1, crema: cremaFor(k) };
+            parts = [];
+            finish();
+            draw(performance.now());
+            return;
+          }
+          if (!running) {
+            running = true;
+            last = performance.now();
+            requestAnimationFrame(tick);
+          }
+        }
+
+        function cremaFor(k) {
+          // Sour: thin and pale. Right: thick hazel with stripes. Bitter: dark rim.
+          if (k > 0.3) return [214, 184, 140];
+          if (k < -0.3) return [122, 72, 36];
+          return [190, 128, 66];
+        }
+
+        function finish() {
+          const s = shot;
+          s.done = true;
+          els.clock.textContent = s.T.toFixed(1);
+          els.grams.textContent = TARGET.out.toFixed(1);
+          els.verdict.textContent = s.res.verdict;
+          els.advice.textContent = s.res.advice;
+          logShot(s.T, s.res);
+          setGrind(grind);
+          els.pull.disabled = false;
+          if (s.res.next != null) {
+            els.apply.hidden = false;
+            els.apply.dataset.g = s.res.next;
+            els.apply.textContent = `Set grind to ${s.res.next}`;
+          }
+        }
+
+        function tick(now) {
+          const dt = Math.min(0.033, (now - last) / 1000);
+          last = now;
+          step(dt);
+          draw(now);
+          const busy = (shot && !shot.done) || parts.length || ripple > 0.01;
+          if (busy) requestAnimationFrame(tick);
+          else running = false;
+        }
+
+        function step(dt) {
+          const s = shot;
+          if (s && !s.done) {
+            if (s.drain > 0) {
+              // A clean cup: the old shot drains away first.
+              s.drain -= dt;
+              pool.g = Math.max(0, pool.g - (TARGET.out / 0.4) * dt);
+              if (s.drain <= 0) {
+                pool = { g: 0, c: [60, 28, 12], cm: 0, show: 1, crema: cremaFor(s.k) };
+              }
+            } else if (s.t < s.D) {
+              s.t += dt;
+              const u = clamp(s.t / s.D, 0, 1);
+              const f = flow(u);
+              // Grams follow the integral of the flow so the shot stops at 36 g.
+              s.grams = Math.min(TARGET.out, s.grams + (TARGET.out * f * dt) / (FLOW_INT * s.D));
+              els.clock.textContent = (u * s.T).toFixed(1);
+              els.grams.textContent = s.grams.toFixed(1);
+              // Emit: a rope when it flows, drops while it only beads.
+              s.idx++;
+              const dripping = f < 0.12;
+              const emit = !dripping || s.idx % 9 === 0;
+              if (emit) {
+                const base = shotColor(u, s.k);
+                const stripe = 1 + 0.42 * (noise(s.idx * 0.19) - 0.5) + 0.16 * (noise(s.idx * 1.3) - 0.5);
+                const c = base.map((x) => clamp(x * stripe, 0, 255));
+                const sc = clamp(W / 1440, 0.6, 1);
+                const w = (dripping ? 6 : 4 + 15 * f * (s.k > 0 ? 1.2 : s.k < 0 ? 0.7 : 1)) * sc;
+                const m = ((TARGET.out * f * dt) / (FLOW_INT * s.D)) * (dripping ? 9 : 1);
+                parts.push({ y: -8, v: V0, c, w, on: !dripping, m, seed: s.idx * 0.37 });
+              } else if (parts.length) {
+                parts[parts.length - 1].on = false;
+              }
+            } else {
+              if (parts.length) parts[parts.length - 1].on = false;
+              if (!parts.length) finish();
+            }
+          }
+          // Fall.
+          const surf = floorTop + floorH - poolHeight();
+          for (const p of parts) {
+            p.v += G * dt;
+            p.y += p.v * dt;
+          }
+          // Land: anything below the surface joins the cup.
+          while (parts.length && parts[0].y >= surf) {
+            const p = parts.shift();
+            const tot = pool.cm + p.m;
+            pool.c = pool.c.map((x, j) => (tot > 0 ? (x * pool.cm + p.c[j] * p.m) / tot : p.c[j]));
+            pool.cm = tot;
+            pool.g = Math.min(TARGET.out, pool.g + p.m);
+            ripple = Math.min(1, ripple + 0.08);
+          }
+          ripple *= Math.pow(0.12, dt);
+        }
+
+        const poolHeight = () => (floorH * 0.9 * pool.g) / TARGET.out;
+
+        function draw(now) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          if (!W) return;
+          const t = now / 1000;
+          const ph = poolHeight();
+          const surf = floorTop + floorH - ph;
+
+          // The cup: edge to edge, filled to the grams that have landed.
+          if (ph > 0.5) {
+            const top = surf;
+            const bottom = floorTop + floorH;
+            ctx.beginPath();
+            ctx.moveTo(0, bottom);
+            for (let x = 0; x <= W; x += 8) {
+              const d = Math.abs(x - sx);
+              const wave = Math.sin(x * 0.045 - t * 5) * 1.1 * Math.exp(-d / 260) * (0.4 + ripple * 3);
+              ctx.lineTo(x, top + wave);
+            }
+            ctx.lineTo(W, bottom);
+            ctx.closePath();
+            const g = ctx.createLinearGradient(0, top, 0, bottom);
+            const cr = pool.crema;
+            g.addColorStop(0, rgb(cr));
+            g.addColorStop(Math.min(0.5, 10 / Math.max(10, ph)), rgb(cr.map((x, j) => lerp(x, pool.c[j], 0.45))));
+            g.addColorStop(Math.min(0.9, 22 / Math.max(22, ph)), rgb(pool.c));
+            g.addColorStop(1, rgb(pool.c.map((x) => x * 0.7)));
+            ctx.fillStyle = g;
+            ctx.fill();
+            // Crema mottle, fixed so it does not crawl.
+            ctx.save();
+            ctx.clip();
+            for (let i = 0; i < W / 5; i++) {
+              const x = (noise(i * 3.1) * W * 1.3 + i * 5) % W;
+              const y = top + 2 + noise(i * 7.7) * Math.min(16, ph * 0.55);
+              const r = 1 + noise(i * 1.3) * 4;
+              ctx.fillStyle = noise(i * 5.3) > 0.5 ? "rgba(255,236,200,0.09)" : "rgba(60,25,8,0.08)";
+              ctx.beginPath();
+              ctx.ellipse(x, y, r * 2.4, r * 0.6, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          // The stream. Each slice keeps the color it left the spout with, so the stripes travel down.
+          if (parts.length) {
+            ctx.save();
+            if (fadeTop > 0) {
+              // On phones and tablets the stream would run under a nav link: start it below the nav.
+              ctx.beginPath();
+              ctx.rect(0, fadeTop, W, H);
+              ctx.clip();
+            }
+            const wob = (y, seed) => Math.sin(seed + y * 0.012 + t * 3) * 0.7;
+            const half = (p) => Math.max(0.8, p.w * Math.pow(V0 / p.v, 0.25) * 0.62);
+            // Runs of joined slices become one smooth rope; loose slices are beads.
+            let i = 0;
+            while (i < parts.length) {
+              const p = parts[i];
+              if (!p.on) {
+                const r = Math.max(1.6, p.w * 0.5);
+                ctx.beginPath();
+                ctx.ellipse(sx + wob(p.y, p.seed), p.y, r, r * 1.35, 0, 0, Math.PI * 2);
+                ctx.fillStyle = rgb(p.c);
+                ctx.fill();
+                i++;
+                continue;
+              }
+              let j = i;
+              while (j + 1 < parts.length && parts[j].on && parts[j + 1].y < parts[j].y) j++;
+              if (j === i) {
+                i++;
+                continue;
+              }
+              const run = parts.slice(i, j + 1); // bottom first
+              const pts = run.map((q) => ({ y: q.y, x: sx + wob(q.y, q.seed), a: half(q), c: q.c }));
+              // The oldest slice reaches down to the surface so the rope meets the cup.
+              if (i === 0 && pts[0].y < surf) pts.unshift({ ...pts[0], y: surf + 2 });
+              const yTop = pts[pts.length - 1].y,
+                yBot = pts[0].y;
+              ctx.beginPath();
+              pts.forEach((q, k) => (k ? ctx.lineTo(q.x - q.a, q.y) : ctx.moveTo(q.x - q.a, q.y)));
+              for (let k = pts.length - 1; k >= 0; k--) ctx.lineTo(pts[k].x + pts[k].a, pts[k].y);
+              ctx.closePath();
+              // Color down the rope from each slice's own color.
+              const g = ctx.createLinearGradient(0, yTop, 0, yBot);
+              const every = Math.max(1, Math.ceil(pts.length / 160));
+              for (let k = pts.length - 1; k >= 0; k -= every) {
+                const q = pts[k];
+                g.addColorStop(clamp((q.y - yTop) / Math.max(1, yBot - yTop), 0, 1), rgb(q.c));
+              }
+              ctx.fillStyle = g;
+              ctx.fill();
+              // Round: light down the left edge, shadow down the right.
+              const wMax = Math.max(...pts.map((q) => q.a)) + 1;
+              const sh = ctx.createLinearGradient(sx - wMax, 0, sx + wMax, 0);
+              sh.addColorStop(0, "rgba(255,226,180,0.05)");
+              sh.addColorStop(0.22, "rgba(255,226,180,0.34)");
+              sh.addColorStop(0.5, "rgba(255,226,180,0)");
+              sh.addColorStop(0.72, "rgba(20,8,2,0.12)");
+              sh.addColorStop(1, "rgba(20,8,2,0.42)");
+              ctx.fillStyle = sh;
+              ctx.fill();
+              i = j + 1;
+            }
+            ctx.restore();
+            if (fadeTop > 0) {
+              // Feather the clipped top so the stream reads as coming from above.
+              ctx.save();
+              ctx.globalCompositeOperation = "destination-out";
+              const fg = ctx.createLinearGradient(0, fadeTop, 0, fadeTop + 56);
+              fg.addColorStop(0, "rgba(0,0,0,1)");
+              fg.addColorStop(1, "rgba(0,0,0,0)");
+              ctx.fillStyle = fg;
+              ctx.fillRect(sx - 24, fadeTop, 48, 56);
+              ctx.restore();
+            }
+          }
+        }
+
+        new ResizeObserver(measure).observe(hero);
+        addEventListener("resize", measure);
+        els.pull.onclick = startShot;
+        mq.addEventListener("change", (e) => (reduce = e.matches));
+
+        document.fonts.ready.then(() => {
+          measure();
+          // The first shot of a fresh bag, a beat after load.
+          setTimeout(startShot, reduce ? 0 : 900);
+        });
+        window.PS = { startShot, setGrind, get shot() { return shot; } };
+      })();
+    </script>
+  </body>
+</html>
