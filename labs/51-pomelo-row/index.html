@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Pomelo Row · only what's peaking</title>
+    <meta
+      name="description"
+      content="A weekly box of San Diego County produce, packed Thursday with whatever is at its best that week. Half box $32, full box $54."
+    />
+    <meta name="theme-color" content="#f3ecdf" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='12' fill='%23c2585a'/%3E%3Cpath d='M16 5c3-3 7-2 8 0-3 2-6 2-8 0z' fill='%2328563a'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Figtree:wght@400;500;600;700&display=swap"
+    />
+
+    <script>
+      // Tailwind's browser build warns on every load that it is not for production. Drop that one line so the
+      // console stays clean; every other warning still shows.
+      (() => {
+        const warn = console.warn;
+        console.warn = (...a) => {
+          if (typeof a[0] === "string" && a[0].startsWith("The browser build of Tailwind CSS")) return;
+          warn.apply(console, a);
+        };
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-*: initial;
+        --text-*: initial;
+        --font-*: initial;
+        --radius-*: initial;
+        --breakpoint-*: initial;
+
+        --breakpoint-sm: 40rem;
+        --breakpoint-lg: 64rem;
+
+        --spacing: 4px;
+
+        /* HUMANLUP: the studio frame (overlay only on this page). */
+        --color-accent: #2b44c7;
+        --color-white: #ffffff;
+        --color-black: #000000;
+
+        /* BRAND: Pomelo Row. Market paper, stall ink, leaf green, pomelo pink. */
+        --color-bg: #f3ecdf;
+        --color-fg: #1f1c17;
+        --color-soft: #5a5145;
+        --color-line: #ddd3c1;
+        --color-tint: #e9e0cf;
+        --color-faint: #cdc2ad;
+        --color-brand: #28563a;
+        --color-on-brand: #f3ecdf;
+        --color-pomelo: #f1b9ab;
+        --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+        --font-body: "Figtree", system-ui, sans-serif;
+        --font-sans: "Figtree", system-ui, sans-serif;
+
+        --text-caption: 12px;
+        --text-caption--line-height: 1.5;
+        --text-small: 14px;
+        --text-small--line-height: 1.5;
+        --text-body: 16px;
+        --text-body--line-height: 1.55;
+        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
+        --text-lead--line-height: 1.45;
+        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
+        --text-title--line-height: 1.25;
+        --text-title--letter-spacing: -0.01em;
+        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
+        --text-heading--line-height: 1.1;
+        --text-heading--letter-spacing: -0.02em;
+        --text-headline: clamp(36px, 6vw, 52px);
+        --text-headline--line-height: 1;
+        --text-headline--letter-spacing: -0.03em;
+        --text-display: clamp(44px, 8vw, 76px);
+        --text-display--line-height: 0.94;
+        --text-display--letter-spacing: -0.035em;
+        --text-poster: clamp(64px, 14vw, 184px);
+        --text-poster--line-height: 0.86;
+        --text-poster--letter-spacing: -0.045em;
+
+        --radius-xs: 2px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+
+        --shadow-control: 0 0 0 1px #1f1c171a, 0 2px 3px 0 #0000000f, inset 0 2px 0 0 #ffffff33;
+        --shadow-card: 0 0 0 1px #00000014, 0 0 20px 0 #00000008, 0 36px 28px 0 #00000005, 0 4px 5px 0 #0000000f;
+
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @layer base {
+        :root {
+          --cols: 4;
+          --gutter: 16px;
+          --margin: 20px;
+          --maxw: 1280px;
+        }
+        @media (min-width: 640px) {
+          :root {
+            --cols: 8;
+            --gutter: 20px;
+            --margin: 32px;
+          }
+        }
+        @media (min-width: 1024px) {
+          :root {
+            --cols: 12;
+            --gutter: 24px;
+            --margin: 48px;
+          }
+        }
+
+        html {
+          -webkit-text-size-adjust: 100%;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+        }
+        html,
+        body {
+          overflow-x: clip;
+        }
+        body {
+          margin: 0;
+          background: var(--color-bg);
+          color: var(--color-fg);
+          font-family: var(--font-body);
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+        }
+        h1,
+        h2,
+        h3,
+        h4 {
+          font-family: var(--font-display);
+          font-weight: 800;
+          text-wrap: balance;
+        }
+        p {
+          text-wrap: pretty;
+        }
+        :focus-visible {
+          outline: 2px solid var(--color-brand);
+          outline-offset: 3px;
+        }
+        ::selection {
+          background: var(--color-brand);
+          color: var(--color-on-brand);
+        }
+        .hl-grid > * {
+          grid-column: 1 / -1;
+          min-width: 0;
+        }
+        .hl-motion [data-reveal] {
+          opacity: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+          }
+        }
+      }
+
+      @layer components {
+        .hl-grid {
+          display: grid;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          column-gap: var(--gutter);
+          width: 100%;
+          max-width: calc(var(--maxw) + 2 * var(--margin));
+          margin-inline: auto;
+          padding-inline: var(--margin);
+          box-sizing: border-box;
+        }
+        .hl-sub {
+          display: grid;
+          grid-template-columns: subgrid;
+          column-gap: var(--gutter);
+        }
+        .hl-bleed {
+          grid-column: 1 / -1;
+          width: 100vw;
+          margin-inline: calc(50% - 50vw);
+        }
+        .hl-hit {
+          min-height: 44px;
+          min-width: 44px;
+        }
+
+        .hl-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 2147483000;
+          pointer-events: none;
+        }
+        .hl-overlay[hidden] {
+          display: none;
+        }
+        .hl-overlay .hl-grid {
+          height: 100%;
+        }
+        .hl-overlay .hl-grid > span {
+          grid-column: auto;
+          height: 100%;
+          background: color-mix(in oklch, var(--color-accent) 9%, transparent);
+          box-shadow:
+            inset 1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent),
+            inset -1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent);
+        }
+        .hl-overlay .hl-grid > span:nth-child(n + 5) {
+          display: none;
+        }
+        @media (min-width: 640px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 5) {
+            display: block;
+          }
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: none;
+          }
+        }
+        @media (min-width: 1024px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: block;
+          }
+        }
+
+        /* THE BOARD: the page's one grid break. Every name carries --r, its ripeness from 0 to 1. */
+        .board-wrap {
+          container-type: inline-size;
+        }
+        /* Size every name so the longest one, at full weight, fits its column: about 5.9 em wide. */
+        .board {
+          --n: 2;
+          --gap: 16px;
+          --pad: 16px;
+          columns: var(--n);
+          column-gap: var(--gap);
+          column-rule: 1px solid var(--color-line);
+          padding-inline: var(--pad);
+          margin: 0;
+          list-style: none;
+          font-family: var(--font-display);
+          font-size: min(var(--text-headline), calc((100cqi - 2 * var(--pad) - (var(--n) - 1) * var(--gap)) / var(--n) / 5.9));
+          line-height: 1.04;
+          letter-spacing: -0.01em;
+        }
+        @media (min-width: 640px) {
+          .board {
+            --n: 3;
+            --gap: 32px;
+            --pad: 32px;
+          }
+        }
+        @media (min-width: 1280px) {
+          .board {
+            --n: 4;
+            --pad: 48px;
+          }
+        }
+        .board li {
+          --r: 0;
+          break-inside: avoid;
+          padding-block: 2px;
+          white-space: nowrap;
+          font-weight: calc(100 + 800 * var(--r));
+          color: color-mix(in oklch, var(--c) calc(var(--r) * 100%), var(--color-faint));
+        }
+
+        /* The month rail. The range spans from the middle of January's cell to the middle of December's. */
+        .rail {
+          --g: 0px;
+          --cell: calc((100% - 11 * var(--g)) / 12);
+          position: relative;
+        }
+        @media (min-width: 640px) {
+          .rail {
+            --g: var(--gutter);
+          }
+        }
+        .rail-months {
+          column-gap: var(--g);
+        }
+        .rail input[type="range"] {
+          -webkit-appearance: none;
+          appearance: none;
+          display: block;
+          height: 44px;
+          margin: 0;
+          background: linear-gradient(var(--color-fg), var(--color-fg)) center / calc(100% - 44px) 2px no-repeat;
+          cursor: pointer;
+          touch-action: pan-y;
+          width: calc(100% - var(--cell) + 44px);
+          margin-inline-start: calc(var(--cell) / 2 - 22px);
+        }
+        .rail input[type="range"]::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          width: 44px;
+          height: 44px;
+          border-radius: 9999px;
+          background: var(--color-pomelo);
+          border: 2px solid var(--color-fg);
+          box-shadow: 0 2px 4px #1f1c1726;
+        }
+        .rail input[type="range"]::-moz-range-thumb {
+          width: 40px;
+          height: 40px;
+          border-radius: 9999px;
+          background: var(--color-pomelo);
+          border: 2px solid var(--color-fg);
+        }
+        .rail input[type="range"]:focus-visible {
+          outline-offset: 2px;
+        }
+        .rail-months button[aria-pressed="true"] {
+          background: var(--color-fg);
+          color: var(--color-bg);
+        }
+
+        /* Box cards line up their rows across a row of cards. */
+        .picks {
+          grid-auto-rows: auto;
+        }
+        .pick {
+          display: grid;
+          grid-row: span 5;
+          grid-template-rows: subgrid;
+          row-gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="hl-hit sr-only z-50 rounded-md bg-fg px-4 py-3 text-small text-bg focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >Skip to the stand</a
+    >
+
+    <header class="hl-grid items-center py-4">
+      <div class="hl-sub col-span-4 items-center sm:col-span-8 lg:col-span-12">
+        <a
+          href="#top"
+          class="hl-hit col-span-2 inline-flex items-center gap-2 justify-self-start font-display text-title font-extrabold tracking-tight sm:col-span-3"
+          aria-label="Pomelo Row, home"
+        >
+          <span class="size-4 rounded-full bg-pomelo ring-2 ring-fg" aria-hidden="true"></span>
+          Pomelo Row
+        </a>
+        <nav
+          class="col-span-2 flex items-center justify-end gap-1 sm:col-span-5 lg:col-span-9"
+          aria-label="Main"
+        >
+          <a href="#stand" class="hl-hit hidden items-center rounded-md px-3 text-small font-medium hover:bg-tint sm:inline-flex"
+            >This week</a
+          >
+          <a href="#boxes" class="hl-hit hidden items-center rounded-md px-3 text-small font-medium hover:bg-tint sm:inline-flex"
+            >Boxes</a
+          >
+          <a href="#pickup" class="hl-hit hidden items-center rounded-md px-3 text-small font-medium hover:bg-tint lg:inline-flex"
+            >Pickup</a
+          >
+          <a
+            href="#boxes"
+            class="hl-hit ml-2 inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-brand px-4 text-small font-semibold text-on-brand shadow-control"
+          >
+            Start a box
+            <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hl-grid gap-y-4 pt-6 pb-8 lg:pt-8" aria-labelledby="hero-h">
+        <h1
+          id="hero-h"
+          class="col-span-4 text-display font-extrabold sm:col-span-6 lg:col-span-6"
+          data-reveal="0"
+        >
+          Only what's peaking.
+        </h1>
+        <div class="col-span-4 flex flex-col gap-3 sm:col-span-6 lg:col-span-5 lg:col-start-8 lg:self-end" data-reveal="1">
+          <p class="text-lead">
+            A box of San Diego County produce, packed every Thursday with whatever is at its best that week. If it
+            isn't peaking, it waits.
+          </p>
+          <p class="text-small text-soft" aria-hidden="true">
+            <span class="font-semibold text-fg" data-month-name>December</span>.
+            <span data-month-note></span>
+          </p>
+        </div>
+
+        <!-- Month rail: 12 months on the 12 columns at desktop. -->
+        <div class="rail col-span-4 mt-2 sm:col-span-8 lg:col-span-12" data-reveal="2">
+          <label for="month" class="sr-only">Month at the stand</label>
+          <input id="month" type="range" min="0" max="11" step="0.01" value="11" />
+          <div class="rail-months mt-2 hidden grid-cols-12 sm:grid" role="group" aria-label="Jump to a month"></div>
+          <div class="mt-1 grid grid-cols-12 text-center text-caption text-soft sm:hidden" aria-hidden="true" data-ticks></div>
+          <div class="mt-3 flex items-center justify-between gap-2 sm:hidden">
+            <button
+              type="button"
+              class="hl-hit inline-flex items-center justify-center rounded-md border border-fg"
+              data-step="-1"
+              aria-label="Previous month"
+            >
+              <i data-lucide="chevron-left" class="size-5" aria-hidden="true"></i>
+            </button>
+            <p class="font-display text-title font-extrabold" aria-hidden="true" data-month-name>December</p>
+            <button
+              type="button"
+              class="hl-hit inline-flex items-center justify-center rounded-md border border-fg"
+              data-step="1"
+              aria-label="Next month"
+            >
+              <i data-lucide="chevron-right" class="size-5" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- The board. Edge to edge, once. Read the same list below as plain text. -->
+        <div class="board-wrap hl-bleed mt-4 border-y border-fg py-4 lg:py-6" aria-hidden="true">
+          <ul class="board" data-board></ul>
+        </div>
+      </section>
+
+      <p class="sr-only" aria-live="polite" data-announce></p>
+
+      <section id="stand" class="hl-grid gap-y-8 pt-12 pb-16" aria-labelledby="stand-h">
+        <div class="col-span-4 sm:col-span-8 lg:col-span-4" data-reveal="0">
+          <h2 id="stand-h" class="text-headline font-extrabold">
+            At the stand in <span data-month-name>December</span>
+          </h2>
+          <p class="mt-4 text-body text-soft" data-count-line></p>
+        </div>
+        <dl class="hl-sub col-span-4 gap-y-4 sm:col-span-8 lg:col-span-7 lg:col-start-6" data-groups data-reveal="1"></dl>
+
+        <h3 class="col-span-4 mt-8 text-heading font-extrabold sm:col-span-8 lg:col-span-12">How to pick them</h3>
+        <ul class="picks hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-12" data-picks></ul>
+      </section>
+
+      <div class="bg-tint">
+      <section id="boxes" class="hl-grid gap-y-8 py-16" aria-labelledby="boxes-h">
+        <div class="col-span-4 sm:col-span-8 lg:col-span-4">
+          <h2 id="boxes-h" class="text-headline font-extrabold">Two sizes. Packed Thursday morning.</h2>
+          <p class="mt-4 text-body text-soft">
+            Eleven growers, all in the county. Citrus from Valley Center, berries from the coast, apples from up the
+            hill in Julian. Skip any week by Monday at noon.
+          </p>
+        </div>
+        <div class="hl-sub col-span-4 gap-y-4 sm:col-span-8 lg:col-span-8 lg:col-start-5">
+          <article class="col-span-4 flex flex-col gap-4 rounded-lg bg-bg p-6 shadow-card sm:col-span-4 lg:col-span-4">
+            <h3 class="text-heading font-extrabold">Half box</h3>
+            <p class="font-display text-headline font-extrabold">$32 <span class="text-title font-medium text-soft">a week</span></p>
+            <p class="text-body text-soft">Six to eight kinds. Enough for two people who cook most nights.</p>
+            <button
+              type="button"
+              class="hl-hit mt-auto inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-semibold text-on-brand shadow-control"
+              data-box="Half box, $32"
+              aria-pressed="false"
+            >
+              <i data-lucide="shopping-basket" class="size-5" aria-hidden="true"></i>
+              <span>Start a half box</span>
+            </button>
+          </article>
+          <article class="col-span-4 flex flex-col gap-4 rounded-lg bg-bg p-6 shadow-card sm:col-span-4 lg:col-span-4">
+            <h3 class="text-heading font-extrabold">Full box</h3>
+            <p class="font-display text-headline font-extrabold">$54 <span class="text-title font-medium text-soft">a week</span></p>
+            <p class="text-body text-soft">Ten to fourteen kinds. For four, or for one serious cook.</p>
+            <button
+              type="button"
+              class="hl-hit mt-auto inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-semibold text-on-brand shadow-control"
+              data-box="Full box, $54"
+              aria-pressed="false"
+            >
+              <i data-lucide="shopping-basket" class="size-5" aria-hidden="true"></i>
+              <span>Start a full box</span>
+            </button>
+          </article>
+          <p class="col-span-4 text-small text-soft sm:col-span-8 lg:col-span-8" data-box-line aria-live="polite">
+            Flowers ride along for $12 when they're in.
+          </p>
+        </div>
+      </section>
+      </div>
+
+      <section id="pickup" class="hl-grid gap-y-8 py-16" aria-labelledby="pickup-h">
+        <h2 id="pickup-h" class="col-span-4 text-headline font-extrabold sm:col-span-8 lg:col-span-4">
+          Thursday, three to seven.
+        </h2>
+        <ul class="hl-sub col-span-4 gap-y-6 sm:col-span-8 lg:col-span-8 lg:col-start-5">
+          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
+            <i data-lucide="map-pin" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
+            <p class="text-body">
+              <span class="font-semibold">At the stand.</span> 418 Calla Lane, North Park, under the pomelo tree.
+              Bring the bag back and we knock a dollar off.
+            </p>
+          </li>
+          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
+            <i data-lucide="truck" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
+            <p class="text-body">
+              <span class="font-semibold">On your porch by six.</span> $6 anywhere south of the 52. We text when the
+              box is down.
+            </p>
+          </li>
+          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
+            <i data-lucide="clock" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
+            <p class="text-body">
+              <span class="font-semibold">Saturdays too.</span> The stand opens 8 to 1 for anyone without a box.
+              Cash or card.
+            </p>
+          </li>
+          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
+            <i data-lucide="phone" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
+            <p class="text-body">
+              <span class="font-semibold">Questions about a fig?</span> A grower picks up most days.
+              <a href="tel:+16195550188" class="hl-hit -ml-1 flex w-fit items-center px-1 font-semibold underline underline-offset-4">(619) 555-0188</a>
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="hl-grid border-t border-line py-8">
+      <a href="https://humanlup.com" class="hl-hit inline-flex items-center justify-self-start text-caption text-soft hover:text-fg"
+        >Built by Lupo</a
+      >
+    </footer>
+
+    <!-- Column overlay (G). -->
+    <div class="hl-overlay" aria-hidden="true" hidden>
+      <div class="hl-grid">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script>
+      // Season windows for San Diego County. Months 1 to 12; a window can wrap the new year.
+      const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const NOTES = [
+        "Citrus does the heavy lifting. Cherimoyas are at their best and the greens are sweet from cold nights.",
+        "Peak citrus, the first asparagus, and strawberries starting up the coast.",
+        "Strawberries hit their stride and the spring vegetables show up all at once.",
+        "Strawberries, artichokes and snap peas. The stand starts to smell like spring.",
+        "The handoff. Last of the spring vegetables, first of the stone fruit.",
+        "Stone fruit gets serious. First tomatoes, first corn, first figs.",
+        "Peak stone fruit, the first grapes and Reeds, the last strawberries.",
+        "Everything at once. Melons, figs, tomatoes, peppers. The heaviest boxes of the year.",
+        "Summer holds on. Grapes and figs peak while the Julian apples come down the hill.",
+        "Apples, pomegranates and persimmons move in as summer winds down.",
+        "Persimmons and pomegranates carry the stand. Cherimoyas and winter greens come back.",
+        "Citrus is back in force, the greens are sweet, and the crowds are gone.",
+      ];
+      const STATUS = {
+        new: "Just in",
+        peak: "At its peak",
+        in: "In season",
+        last: "Last call",
+      };
+      const P = [
+        ["Pomelos", "#c2585a", [12, 1, 2, 3], [1, 2], "Heavy for the size, and sweet when you smell the rind.", "Counter for a week, fridge for a month.", "Peel it whole, free the segments from the pith, chile salt."],
+        ["Navels", "#c9600f", [12, 1, 2, 3, 4], [1, 2, 3], "Firm and heavy with fine skin. Pale is fine; cold nights make the sugar.", "Counter for a week, fridge for three.", "Wedges at halftime."],
+        ["Tangerines", "#c4520e", [12, 1, 2, 3, 4], [1, 2, 3], "Loose, puffy skin is normal. Heavier means juicier.", "A bowl in the fridge, no bag.", "Two in every lunch."],
+        ["Cherimoyas", "#5f7a2a", [11, 12, 1, 2, 3, 4], [1, 2, 3], "Gives like a ripe avocado. Brown skin is fine.", "Counter until soft, then eat it. It won't wait.", "Chill, halve, spoon it out like custard."],
+        ["Kale", "#2d5238", [11, 12, 1, 2, 3, 4], [12, 1, 2], "Bouncy leaves, wet cut ends.", "Fridge in a bag with a paper towel.", "Rub with oil and salt until it goes dark and soft."],
+        ["Brussels", "#4f6f26", [11, 12, 1, 2], [12, 1], "Tight, heavy heads. Skip the big yellow ones.", "Crisper drawer, up to a week.", "Halve, sear cut side down, splash of vinegar."],
+        ["Cilantro", "#2f7438", [10, 11, 12, 1, 2, 3, 4, 5], [12, 1, 2, 3], "Roots on lasts twice as long.", "Stems in water, a bag loosely over the top.", "Chop the stems into the rice. That's the flavor."],
+        ["Strawberries", "#c22432", [1, 2, 3, 4, 5, 6, 7], [3, 4, 5, 6], "Red right to the top. Small ones run sweeter.", "Fridge, unwashed. Wash right before eating.", "Eat them in the car."],
+        ["Asparagus", "#53702a", [2, 3, 4, 5], [3, 4], "Tight tips, firm stalks. Thick or thin, fresh is what counts.", "Upright in a glass of water, in the fridge.", "Roast hot for eight minutes with lemon zest."],
+        ["Snap peas", "#3e7a2c", [2, 3, 4, 5], [3, 4], "Glossy pods that snap clean.", "Fridge, and soon. The sugar turns to starch.", "From the bag on the walk home."],
+        ["Sweet peas", "#8a4bab", [2, 3, 4, 5], [3, 4], "A few closed buds at the tip.", "A cool room out of the sun.", "One small jar by the bed."],
+        ["Artichokes", "#55683f", [3, 4, 5], [4], "It should squeak when you squeeze it.", "Fridge in a bag with a few drops of water.", "Steam 35 minutes, melted butter, leaf by leaf."],
+        ["Valencias", "#c45e0c", [4, 5, 6, 7, 8, 9, 10], [6, 7, 8], "Heavy means juicy. A green blush is normal in the heat.", "Counter for a week, fridge after.", "Juice over ice."],
+        ["Peaches", "#cf5a33", [5, 6, 7, 8, 9], [6, 7, 8], "It should smell like a peach at the stem. No green shoulders.", "Counter until it gives, then the fridge.", "Grill cut side down, ricotta, honey."],
+        ["Zucchini", "#3d6a32", [5, 6, 7, 8, 9, 10], [6, 7, 8], "Small and firm beats big and watery.", "Loose in the crisper, a week.", "Shave raw with lemon and parmesan."],
+        ["Cucumbers", "#2c6644", [5, 6, 7, 8, 9], [7, 8], "Firm end to end. No soft middle.", "Fridge in a dry towel, away from tomatoes.", "Smash with garlic, rice vinegar, sesame oil."],
+        ["Green beans", "#47722a", [5, 6, 7, 8, 9], [6, 7, 8], "They snap, they don't bend.", "Fridge in a bag, three or four days.", "Blister in a dry pan, then soy and butter."],
+        ["Basil", "#2b6e37", [5, 6, 7, 8, 9, 10], [7, 8], "Perky leaves, no black spots.", "Stems in a glass on the counter. Never the fridge.", "Tear it over tomatoes."],
+        ["Plums", "#7a2e57", [6, 7, 8, 9], [7, 8], "A little give at the tip and a dusty bloom on the skin.", "Counter, out of the sun.", "Slice into a green salad with goat cheese."],
+        ["Figs", "#6a3558", [6, 7, 8, 9, 10], [8, 9], "Heavy, soft, bent at the neck. A drop of syrup is a good sign.", "One layer in the fridge, two days.", "Tear over yogurt, olive oil, salt."],
+        ["Sweet corn", "#9a7406", [6, 7, 8, 9], [7, 8], "Tight green husks, sticky silk.", "Cook it today. The sugar fades fast.", "Cut it raw off the cob with lime and cotija."],
+        ["Tomatoes", "#c8331d", [6, 7, 8, 9, 10], [7, 8, 9], "Heavy and fragrant at the stem. Cracks on top are fine.", "Counter, stem side down. Never the fridge.", "Thick slices, flaky salt, good oil. Dinner."],
+        ["Blackberries", "#3d2645", [6, 7, 8], [7], "Dull black, not shiny. Shiny means picked early.", "Fridge, unwashed, two days.", "Warm in a pan with sugar, over ice cream."],
+        ["Melons", "#b8641a", [7, 8, 9], [8], "Heavy, sweet at the blossom end, a creamy patch underneath.", "Whole on the counter, cut in the fridge.", "Cold wedges with lime after the beach."],
+        ["Grapes", "#6a3f7c", [7, 8, 9, 10], [8, 9], "Taste one. They won't get sweeter at home.", "Fridge in a paper bag.", "Freeze a bunch."],
+        ["Reed avocados", "#4b6524", [7, 8, 9, 10], [8, 9], "Round as a softball. Ripe when the stem button wiggles.", "Counter to ripen, then a week in the fridge.", "Halve, lime, salt, spoon."],
+        ["Passion fruit", "#7b2d5c", [7, 8, 9, 10], [8, 9], "Wrinkled is ripe.", "Counter to ripen, then the fridge.", "Spoon over vanilla ice cream, seeds and all."],
+        ["Peppers", "#b9301c", [7, 8, 9, 10], [8, 9], "Glossy and heavy. Wrinkles at the stem mean it sat.", "Crisper drawer, ten days.", "Char whole, steam in a bowl, peel."],
+        ["Eggplant", "#4a2b55", [7, 8, 9, 10], [8, 9], "Shiny skin that springs back.", "Cool counter. Cold makes it bitter.", "Slice thick, oil well, grill until it slumps."],
+        ["Dahlias", "#b02d5e", [7, 8, 9, 10], [8, 9], "Buy them tight. Open blooms fade in days.", "Cut stems at an angle, fresh water daily.", "One stem per room beats a dozen in one vase."],
+        ["Guavas", "#c23f62", [8, 9, 10, 11], [9, 10], "You'll smell them first.", "Counter until fragrant, then the fridge.", "Thin slices, lime, chile."],
+        ["Julian apples", "#a83026", [9, 10, 11], [9, 10], "Firm with tight skin. Smaller and sharper than store apples.", "Fridge. They soften fast on the counter.", "The drive up to Julian."],
+        ["Pomegranates", "#961b34", [9, 10, 11, 12], [10, 11], "Heavy, with the sides starting to square off.", "Counter two weeks, fridge two months.", "Break it open in a bowl of water. Seeds sink."],
+        ["Persimmons", "#c4501b", [10, 11, 12], [10, 11], "Flat fuyus crisp. Pointed hachiyas only when jelly soft.", "Counter, then the fridge once ripe.", "Fuyu slices in a kale salad with walnuts."],
+      ].map(([name, color, months, peak, pick, keep, eat]) => ({ name, color, months, peak, pick, keep, eat }));
+
+      // Status in a whole month (1 to 12), and how ripe that reads on the board.
+      const statusFor = (it, m) => {
+        const i = it.months.indexOf(m);
+        if (i < 0) return null;
+        if (it.peak.includes(m)) return "peak";
+        if (i === 0) return "new";
+        if (i === it.months.length - 1) return "last";
+        return "in";
+      };
+      const RIPE = { peak: 1, in: 0.66, new: 0.46, last: 0.34 };
+      const ripeAt = (it, m) => RIPE[statusFor(it, m)] ?? 0;
+      const smooth = (x) => x * x * (3 - 2 * x);
+    </script>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const mq = matchMedia("(prefers-reduced-motion: reduce)");
+        let reduce = mq.matches;
+        const overlay = document.querySelector(".hl-overlay");
+
+        const HL = (window.HL = {
+          reduce,
+          toggleGrid(force) {
+            overlay.hidden = typeof force === "boolean" ? !force : !overlay.hidden;
+            return !overlay.hidden;
+          },
+        });
+
+        addEventListener("keydown", (e) => {
+          if (e.key !== "g" && e.key !== "G") return;
+          if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+          if (e.target.closest?.("input:not([type=range]), textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+          HL.toggleGrid();
+        });
+        if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
+
+        // ---------- The board ----------
+        const board = document.querySelector("[data-board]");
+        const cells = P.map((it) => {
+          const li = document.createElement("li");
+          li.textContent = it.name;
+          li.style.setProperty("--c", it.color);
+          board.append(li);
+          return li;
+        });
+
+        const range = document.getElementById("month");
+        const monthsEl = document.querySelector(".rail-months");
+        const ticks = document.querySelector("[data-ticks]");
+        const monthBtns = MONTHS.map((name, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "hl-hit rounded-md text-small font-semibold hover:bg-tint";
+          b.textContent = name.slice(0, 3);
+          b.setAttribute("aria-label", name);
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", () => goTo(i));
+          monthsEl.append(b);
+          const t = document.createElement("span");
+          t.textContent = name[0];
+          ticks.append(t);
+          return b;
+        });
+
+        // s runs 0 (January) to 11 (December). Ripeness eases between whole months.
+        let s = 11;
+        let shown = -1;
+        function paint(v) {
+          s = Math.min(11, Math.max(0, v));
+          const a = Math.floor(s);
+          const b = Math.min(11, a + 1);
+          const f = smooth(s - a);
+          for (let i = 0; i < P.length; i++) {
+            const r = ripeAt(P[i], a + 1) * (1 - f) + ripeAt(P[i], b + 1) * f;
+            cells[i].style.setProperty("--r", r.toFixed(3));
+          }
+          if (Math.abs(range.valueAsNumber - s) > 0.001) range.value = s.toFixed(2);
+          const m = Math.round(s);
+          range.setAttribute("aria-valuetext", MONTHS[m]);
+          if (m !== shown) {
+            shown = m;
+            document.querySelectorAll("[data-month-name]").forEach((el) => (el.textContent = MONTHS[m]));
+            document.querySelector("[data-month-note]").textContent = NOTES[m];
+            monthBtns.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === m)));
+          }
+        }
+
+        // ---------- The stand list and the picking notes, for the settled month ----------
+        const groupsEl = document.querySelector("[data-groups]");
+        const picksEl = document.querySelector("[data-picks]");
+        const countLine = document.querySelector("[data-count-line]");
+        const announce = document.querySelector("[data-announce]");
+        let listed = -1;
+        function list(m, speak) {
+          if (m === listed) return;
+          listed = m;
+          const by = { new: [], peak: [], in: [], last: [] };
+          P.forEach((it) => {
+            const st = statusFor(it, m + 1);
+            if (st) by[st].push(it);
+          });
+          const total = by.new.length + by.peak.length + by.in.length + by.last.length;
+          const parts = [
+            [by.peak.length, "at their peak"],
+            [by.new.length, "just in"],
+            [by.last.length, "on last call"],
+          ]
+            .filter(([n]) => n)
+            .map(([n, w]) => `${n} ${w}`);
+          const tail = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
+          countLine.textContent = `${total} kinds at the stand. ${tail}.`;
+          groupsEl.replaceChildren(
+            ...["peak", "new", "in", "last"]
+              .filter((k) => by[k].length)
+              .map((k) => {
+                const d = document.createElement("div");
+                d.className = "col-span-4 border-t border-fg pt-3 sm:col-span-4 lg:col-span-7 lg:grid lg:grid-cols-subgrid";
+                d.innerHTML = `<dt class="font-display text-title font-extrabold lg:col-span-2">${STATUS[k]}</dt><dd class="mt-1 text-body lg:col-span-5 lg:mt-0">${by[k].map((it) => it.name).join(", ")}</dd>`;
+                return d;
+              })
+          );
+          const picks = [...by.peak, ...by.new, ...by.in].slice(0, 6);
+          picksEl.replaceChildren(
+            ...picks.map((it) => {
+              const li = document.createElement("li");
+              li.className = "pick col-span-4 border-t-4 pt-4 sm:col-span-4 lg:col-span-4";
+              li.style.borderColor = it.color;
+              const st = statusFor(it, m + 1);
+              li.innerHTML = `<h4 class="text-title font-extrabold">${it.name}</h4><p class="text-small text-soft">${STATUS[st]}</p><p class="text-small"><span class="font-semibold">Pick.</span> ${it.pick}</p><p class="text-small"><span class="font-semibold">Keep.</span> ${it.keep}</p><p class="text-small"><span class="font-semibold">Eat.</span> ${it.eat}</p>`;
+              return li;
+            })
+          );
+          if (speak) announce.textContent = `${MONTHS[m]}. ${countLine.textContent}`;
+        }
+
+        // ---------- Moving through the year ----------
+        let tween = null;
+        function settle(speak) {
+          list(Math.round(s), speak);
+        }
+        function goTo(target, opts = {}) {
+          tween?.stop();
+          if (reduce || !window.Motion) {
+            paint(target);
+            settle(true);
+            return;
+          }
+          const dist = Math.abs(target - s);
+          tween = Motion.animate(s, target, {
+            duration: opts.duration ?? Math.min(1.6, 0.35 + dist * 0.14),
+            ease: opts.ease ?? [0.65, 0, 0.35, 1],
+            onUpdate: paint,
+            onComplete: () => settle(opts.speak !== false),
+          });
+        }
+        range.addEventListener("input", () => {
+          tween?.stop();
+          paint(range.valueAsNumber);
+        });
+        range.addEventListener("change", () => goTo(Math.round(range.valueAsNumber)));
+        range.addEventListener("keydown", (e) => {
+          const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+          if (e.key === "Home" || e.key === "End") {
+            e.preventDefault();
+            goTo(e.key === "Home" ? 0 : 11);
+          } else if (step) {
+            e.preventDefault();
+            goTo(Math.min(11, Math.max(0, Math.round(s) + step)));
+          }
+        });
+        document.querySelectorAll("[data-step]").forEach((b) =>
+          b.addEventListener("click", () => goTo(Math.min(11, Math.max(0, Math.round(s) + Number(b.dataset.step)))))
+        );
+
+        // ---------- Boxes ----------
+        const boxLine = document.querySelector("[data-box-line]");
+        document.querySelectorAll("[data-box]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-box]").forEach((o) => o.setAttribute("aria-pressed", String(o === btn)));
+            boxLine.textContent = `${btn.dataset.box} a week. First pickup this Thursday at the stand, 3 to 7.`;
+          })
+        );
+
+        // ---------- Start: the year turns once, January to now ----------
+        const now = new Date().getMonth();
+        const params = new URLSearchParams(location.search);
+        const start = params.has("m") ? Math.min(11, Math.max(0, Number(params.get("m")) - 1)) : now;
+        paint(0);
+        list(start, false);
+        if (reduce || !window.Motion || params.has("still")) {
+          paint(start);
+        } else {
+          setTimeout(() => goTo(start, { duration: 1 + start * 0.3, ease: [0.45, 0, 0.25, 1], speak: false }), 500);
+        }
+        mq.addEventListener("change", (e) => {
+          reduce = HL.reduce = e.matches;
+          if (reduce) {
+            tween?.stop();
+            paint(Math.round(s));
+          }
+        });
+
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+
+        if (window.Motion && !reduce) {
+          root.classList.add("hl-motion");
+          Motion.inView(
+            "[data-reveal]",
+            (el) => {
+              Motion.animate(
+                el,
+                { opacity: [0, 1], y: [16, 0] },
+                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
+              );
+            },
+            { amount: 0.15 }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
