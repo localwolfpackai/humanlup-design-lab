@@ -1,6 +1,6 @@
 # HumanLup Design Lab
 
-Twenty-nine small web pieces. Each one is a single HTML file you can open in a browser. No build step, no framework.
+Small web pieces. Each one is a single HTML file you can open in a browser. No build step, no framework.
 
 Made by Anthony Lupo · [humanlup.com](https://humanlup.com) · X [@humanlup](https://x.com/humanlup) · IG [@humanlup.ai](https://www.instagram.com/humanlup.ai) · anthony@humanlup.com
 
@@ -68,6 +68,11 @@ For agents working here: `AGENTS.md` has the rules. `DESIGN.md` has the look and
 | 29 | O'clock | A clock you count. Bumps are the hour, the dot is the minute. |
 | 30 | Nosy | A page full of little guys that watch your cursor. Sit still and they drift off. |
 | 31 | Fold | A sheet of paper. Drag it and it folds, and it keeps the creases. |
+| 48 | Halden | Felt panels for rooms that echo. The headline rings until you hang six. |
+| 49 | Transom | Describe the room and it mixes one paint, then rolls it on the wall. |
+| 50 | Pewter Street | Pull a shot and the espresso pours down the page. |
+
+The numbers skip on purpose. 01 and 22 are private, and 32 to 47 are not in this repo.
 
 ## What is in a folder
 
@@ -76,8 +81,14 @@ For agents working here: `AGENTS.md` has the rules. `DESIGN.md` has the look and
 - `NNN-name/card.jpg` a 1080 × 1350 social card
 - `NNN-name/POST.md` a caption
 
+From 48 on, pieces live in `labs/NN-name/`. Each one is a made-up brand. Same page, screenshot and card, plus:
+
+- `SKILL.md` the brand and the technique, written so another agent can reuse it
+- `PROMPT.md` prompts to recreate or remix it
+
 ## Other folders
 
+- `recipes/` a technique with a bare demo and no brand. First one: `recipes/margin-notes/`.
 - `showcase/` the page that flips through everything. `build.py` rebuilds it.
 - `_social/` wide cards, all captions in one file, and `card.js`, which makes the cards.
 - `_video/` `clip.js` makes a 1080 × 1920 clip of any piece with the HumanLup outro. `VIDEO-PROMPT.md` is the prompt that runs it.

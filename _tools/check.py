@@ -7,6 +7,7 @@ and looks for things that break quietly:
   - every local link, script, stylesheet and image points at a file that exists
   - every #link on a page points at an id on that page
   - every piece folder has its preview, card and caption, and a row in the README table
+  - every lab has its files, a row in the README table and a row in the showcase
   - every showcase row has its screenshot
   - the JSON files parse
 
@@ -92,8 +93,8 @@ def resolve(page, ref):
     return False
 
 
-# Pages: each piece, each lab, the showcase.
-pages = [f for f in FILES if f.endswith(".html") and (re.match(r"\d{3}-[^/]+/[^/]+\.html$", f) or re.match(r"labs/[^/]+/[^/]+\.html$", f) or f == "showcase/index.html")]
+# Pages: each piece, each lab, each recipe, the showcase.
+pages = [f for f in FILES if f.endswith(".html") and (re.match(r"\d{3}-[^/]+/[^/]+\.html$", f) or re.match(r"(labs|recipes)/[^/]+/[^/]+\.html$", f) or f == "showcase/index.html")]
 pages = [p for p in pages if p.split("/")[0] not in PRIVATE and ".v1." not in p]
 
 for page in pages:
@@ -129,26 +130,29 @@ for d in pieces:
 
 readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 rows = set(re.findall(r"^\|\s*(\d{2})\s*\|", readme, re.M))
-nums = {d[1:3] for d in pieces}
+labs = sorted({f.split("/")[1] for f in FILES if f.startswith("labs/")})
+nums = {d[1:3] for d in pieces} | {lab.split("-")[0] for lab in labs}
 for n in sorted(nums - rows):
-    fails.append(f"README.md: piece {n} has a folder but no row in the table")
+    fails.append(f"README.md: number {n} has a folder but no row in the table")
 for n in sorted(rows - nums):
     fails.append(f"README.md: row {n} has no folder")
-labs = sorted({f.split("/")[1] for f in FILES if f.startswith("labs/")})
 for lab in labs:
-    if lab.split("-")[0] not in rows:
-        notes.append(f"README.md: labs/{lab} has no row in the table yet")
+    for need in ("index.html", "preview.jpg", "card.jpg", "SKILL.md", "PROMPT.md"):
+        if f"labs/{lab}/{need}" not in FILESET:
+            (fails if need == "index.html" else notes).append(f"labs/{lab}/: no {need}")
 
 # Showcase rows and their screenshots.
 build = open(os.path.join(ROOT, "showcase", "build.py"), encoding="utf-8").read()
-shown = re.findall(r'^\s*\("(\d{3}-[^"]+)"', build, re.M)
-for d in pieces:
+shown = re.findall(r'^\s*\("(\d{3}-[^"]+|labs/[^"]+)"', build, re.M)
+folders = pieces + [f"labs/{lab}" for lab in labs]
+for d in folders:
     if d not in shown:
         fails.append(f"showcase/build.py: {d} has a folder but no row in PIECES, so the showcase leaves it out")
 for slug in shown:
-    if f"showcase/shots/{slug}.jpg" not in FILESET:
-        fails.append(f"showcase/build.py: {slug} has no showcase/shots/{slug}.jpg")
-    if slug not in pieces:
+    shot = f"showcase/shots/{slug.split('/')[-1]}.jpg"
+    if shot not in FILESET:
+        fails.append(f"showcase/build.py: {slug} has no {shot}")
+    if slug not in folders:
         fails.append(f"showcase/build.py: {slug} has no folder")
 
 # JSON that something reads.
