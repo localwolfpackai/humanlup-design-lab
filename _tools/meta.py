@@ -16,8 +16,8 @@ FALLBACK = {
 }
 A, Z = '<!-- humanlup:meta -->', '<!-- /humanlup:meta -->'
 def block(folder, page, title, desc):
-    nn = folder[:3]
-    lab = 'HumanLup Design Lab' + ('' if folder == 'showcase' else ' ' + str(int(nn)).zfill(2))
+    # Labs leave the number out: a lab page speaks as its own brand.
+    lab = 'HumanLup Design Lab' + (' ' + str(int(folder[:3])).zfill(2) if re.match(r'\d{3}-', folder) else '')
     img = 'preview.jpg'
     url = ''
     if BASE:
@@ -48,9 +48,9 @@ def block(folder, page, title, desc):
     L.append(Z)
     return '\n'.join(L)
 n = 0
-files = sorted(glob.glob(os.path.join(ROOT, '[0-9][0-9][0-9]-*', '*.html'))) + [os.path.join(ROOT, 'showcase', 'index.html'), os.path.join(ROOT, 'showcase', 'template.html')]
+files = sorted(glob.glob(os.path.join(ROOT, '[0-9][0-9][0-9]-*', '*.html'))) + sorted(glob.glob(os.path.join(ROOT, 'labs', '*', '*.html'))) + [os.path.join(ROOT, 'showcase', 'index.html'), os.path.join(ROOT, 'showcase', 'template.html')]
 for f in files:
-    folder, page = os.path.basename(os.path.dirname(f)), os.path.basename(f)
+    folder, page = os.path.relpath(os.path.dirname(f), ROOT).replace(os.sep, '/'), os.path.basename(f)
     if folder in SKIP or '.v1.' in page: continue
     s0 = open(f, encoding='utf-8').read()
     s = re.sub(r'\n?' + re.escape(A) + r'.*?' + re.escape(Z), '', s0, count=1, flags=re.S)  # work from the page without our block
@@ -59,7 +59,7 @@ for f in files:
     mt = re.search(r'<title>(.*?)</title>', head, re.S)
     if not mt: print('no title, skipped', f); continue
     title = html.unescape(mt.group(1).strip())
-    md = re.search(r'<meta name="description" content="(.*?)"\s*/?>', head, re.S)
+    md = re.search(r'<meta\s+name="description"\s+content="(.*?)"\s*/?>', head, re.S)
     desc = html.unescape(md.group(1)) if md else FALLBACK.get(folder, 'A piece from the HumanLup Design Lab.')
     b = block(folder, page, title, desc)
     if not md: b = b.replace(A, A + '\n<meta name="description" content="' + html.escape(desc, quote=True) + '">', 1)

@@ -2,7 +2,8 @@
 """HumanLup Design Lab showcase. python3 build.py
 Writes index.html (images beside it in shots/, links to ../NNN-slug/index.html)
 and project.html (small images inside the file, no links) from template.html.
-Add a piece: put a 1440x900 screenshot in shots/NNN-slug.jpg and add a row to PIECES."""
+Add a piece: put a 1440x900 screenshot in shots/NNN-slug.jpg and add a row to PIECES.
+A lab goes in as "labs/NN-slug"; its screenshot is shots/NN-slug.jpg."""
 import json, base64, io, os
 from PIL import Image
 PIECES = [  # folder, title, ground, ink, title color, caption
@@ -35,6 +36,9 @@ PIECES = [  # folder, title, ground, ink, title color, caption
  ("029-oclock","O’clock","#efeadd","#1b2fc4","#1b2fc4","A clock you count. Bumps are the hour, the dot is the minute."),
  ("030-nosy","Nosy","#edeae3","#191714","#c2410c","A page full of little guys that watch your cursor. Sit still and they drift off."),
  ("031-fold","Fold","#dfe3e0","#111512","#0d6e4b","A sheet of paper. Drag it and it folds, and it keeps the creases."),
+ ("labs/48-halden","Halden","#ebe7df","#1f1e1c","#7a3420","Felt panels for rooms that echo. The headline rings until you hang six."),
+ ("labs/49-transom","Transom","#f3efe7","#1d1b18","#a8401c","Describe the room and it mixes one paint, then rolls it on the wall."),
+ ("labs/50-pewter-street","Pewter Street","#efe5d6","#21150e","#9c4a1c","Pull a shot and the espresso pours down the page."),
 ]
 def lum(h):
     h=h.lstrip('#'); r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]
@@ -49,9 +53,9 @@ here=os.path.dirname(os.path.abspath(__file__)); tpl=open(os.path.join(here,'tem
 dev,proj=[],[]
 for slug,title,g,i,a,cap in PIECES:
     assert cr(g,i)>=7,(slug,'ink',cr(g,i)); assert cr(g,a)>=3,(slug,'title',round(cr(g,a),2))
-    nn=slug[1:3]; shot=os.path.join(here,'shots',slug+'.jpg'); assert os.path.exists(shot),shot
+    name=slug.split('/')[-1]; nn=str(int(name.split('-')[0])).zfill(2); shot=os.path.join(here,'shots',name+'.jpg'); assert os.path.exists(shot),shot
     base=dict(nn=nn,title=title,g=g,i=i,a=a,cap=cap)
-    dev.append(dict(base,img='shots/'+slug+'.jpg',href='../'+slug+'/index.html'))
+    dev.append(dict(base,img='shots/'+name+'.jpg',href='../'+slug+'/index.html'))
     proj.append(dict(base,img=small(shot,720,58)))
 def emit(name,data,links):
     out=tpl.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':'))).replace('/*LINKS*/','true' if links else 'false')
