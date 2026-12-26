@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Poorwill · Sleeper trains out of Oakland and Los Angeles</title>
+    <meta
+      name="description"
+      content="Poorwill runs sleeper trains out of Oakland and Los Angeles. Fall asleep in one city, wake up in the next, with coffee at the door."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    />
+
+    <script>
+      (() => {
+        const warn = console.warn;
+        console.warn = (...a) => {
+          if (typeof a[0] === "string" && a[0].startsWith("The browser build of Tailwind CSS")) return;
+          warn.apply(console, a);
+        };
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-*: initial;
+        --text-*: initial;
+        --font-*: initial;
+        --radius-*: initial;
+        --breakpoint-*: initial;
+
+        --breakpoint-sm: 40rem;
+        --breakpoint-lg: 64rem;
+        --spacing: 4px;
+
+        /* HUMANLUP frame (overlay only). */
+        --color-accent: #2b44c7;
+        --color-white: #ffffff;
+        --color-black: #000000;
+
+        /* BRAND: Poorwill. Night, lamp cream, lamp amber. */
+        --color-bg: #0d1220;
+        --color-fg: #efe6d2;
+        --color-soft: #aab1c3;
+        --color-line: #262e42;
+        --color-tint: #151c2d;
+        --color-housing: #070a12;
+        --color-brand: #f2b04a;
+        --color-on-brand: #1a1206;
+        --font-display: "Antonio", "Arial Narrow", sans-serif;
+        --font-body: "Hanken Grotesk", system-ui, sans-serif;
+        --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+        --text-caption: 12px;
+        --text-caption--line-height: 1.5;
+        --text-small: 14px;
+        --text-small--line-height: 1.5;
+        --text-body: 16px;
+        --text-body--line-height: 1.55;
+        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
+        --text-lead--line-height: 1.45;
+        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
+        --text-title--line-height: 1.25;
+        --text-title--letter-spacing: -0.01em;
+        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
+        --text-heading--line-height: 1.1;
+        --text-heading--letter-spacing: -0.01em;
+        --text-headline: clamp(36px, 6vw, 52px);
+        --text-headline--line-height: 1;
+        --text-headline--letter-spacing: -0.01em;
+        --text-display: clamp(44px, 8vw, 76px);
+        --text-display--line-height: 0.94;
+        --text-display--letter-spacing: -0.015em;
+
+        --radius-xs: 2px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @layer base {
+        :root {
+          --cols: 4;
+          --gutter: 16px;
+          --margin: 20px;
+          --maxw: 1280px;
+        }
+        @media (min-width: 640px) {
+          :root {
+            --cols: 8;
+            --gutter: 20px;
+            --margin: 32px;
+          }
+        }
+        @media (min-width: 1024px) {
+          :root {
+            --cols: 12;
+            --gutter: 24px;
+            --margin: 48px;
+          }
+        }
+        html {
+          -webkit-text-size-adjust: 100%;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+        }
+        html,
+        body {
+          overflow-x: clip;
+        }
+        body {
+          margin: 0;
+          background: var(--color-bg);
+          color: var(--color-fg);
+          font-family: var(--font-body);
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+        }
+        h1,
+        h2,
+        h3 {
+          font-family: var(--font-display);
+          font-weight: 600;
+          text-wrap: balance;
+        }
+        p {
+          text-wrap: pretty;
+        }
+        :focus-visible {
+          outline: 2px solid var(--color-brand);
+          outline-offset: 3px;
+        }
+        ::selection {
+          background: var(--color-brand);
+          color: var(--color-on-brand);
+        }
+        .hl-grid > * {
+          grid-column: 1 / -1;
+          min-width: 0;
+        }
+        .hl-motion [data-reveal] {
+          opacity: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+          }
+        }
+      }
+
+      @layer components {
+        .hl-grid {
+          display: grid;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          column-gap: var(--gutter);
+          width: 100%;
+          max-width: calc(var(--maxw) + 2 * var(--margin));
+          margin-inline: auto;
+          padding-inline: var(--margin);
+          box-sizing: border-box;
+        }
+        .hl-sub {
+          display: grid;
+          grid-template-columns: subgrid;
+          column-gap: var(--gutter);
+        }
+        .hl-bleed {
+          grid-column: 1 / -1;
+          width: 100vw;
+          margin-inline: calc(50% - 50vw);
+        }
+        .hl-hit {
+          min-height: 44px;
+          min-width: 44px;
+        }
+        .hl-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 2147483000;
+          pointer-events: none;
+        }
+        .hl-overlay[hidden] {
+          display: none;
+        }
+        .hl-overlay .hl-grid {
+          height: 100%;
+        }
+        .hl-overlay .hl-grid > span {
+          grid-column: auto;
+          height: 100%;
+          background: color-mix(in oklch, var(--color-accent) 16%, transparent);
+          box-shadow:
+            inset 1px 0 0 color-mix(in oklch, var(--color-accent) 55%, transparent),
+            inset -1px 0 0 color-mix(in oklch, var(--color-accent) 55%, transparent);
+        }
+        .hl-overlay .hl-grid > span:nth-child(n + 5) {
+          display: none;
+        }
+        @media (min-width: 640px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 5) {
+            display: block;
+          }
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: none;
+          }
+        }
+        @media (min-width: 1024px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: block;
+          }
+        }
+
+        /* ---------- Split-flap ---------- */
+        /* --c (cell width) is set by script on #board and on each headline word, from the room it has. */
+        #board,
+        .flaps {
+          --h: calc(var(--c, 24px) * 1.4);
+        }
+        .flaps {
+          display: flex;
+          gap: 2px;
+        }
+        .flaps.big {
+          gap: 3px;
+        }
+        .cell {
+          position: relative;
+          flex: none;
+          width: var(--c, 24px);
+          height: var(--h);
+          perspective: calc(var(--h) * 6);
+          font-family: var(--font-display);
+          font-weight: 600;
+          font-size: calc(var(--h) * 0.74);
+          color: var(--flap-ink, #f3e9d2);
+          font-variant-numeric: lining-nums tabular-nums;
+        }
+        .cell > i {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 50%;
+          overflow: hidden;
+          font-style: normal;
+          backface-visibility: hidden;
+        }
+        .cell > i > b {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: var(--h);
+          line-height: var(--h);
+          text-align: center;
+          font-weight: inherit;
+        }
+        .cell > .t,
+        .cell > .ft {
+          top: 0;
+          border-radius: 2px 2px 0 0;
+          background: linear-gradient(#222a3d, #1b2234);
+        }
+        .cell > .b,
+        .cell > .fb {
+          bottom: 0;
+          border-radius: 0 0 2px 2px;
+          background: linear-gradient(#192031, #141a28);
+        }
+        .cell > .b > b,
+        .cell > .fb > b {
+          top: calc(var(--h) / -2);
+        }
+        .cell > .ft {
+          transform-origin: 50% 100%;
+          z-index: 2;
+        }
+        .cell > .fb {
+          transform-origin: 50% 0;
+          transform: rotateX(90deg);
+          z-index: 2;
+        }
+        .cell::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: calc(50% - 0.5px);
+          height: 1px;
+          background: #04060b;
+          z-index: 3;
+        }
+        .big .cell::after {
+          height: 2px;
+          top: calc(50% - 1px);
+        }
+
+        .seg {
+          flex: none;
+        }
+        .dep {
+          --flap-ink: #f3e9d2;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          column-gap: calc(var(--c) * 0.6);
+          row-gap: 6px;
+          width: 100%;
+          min-height: 44px;
+          padding: 8px;
+          border-radius: var(--radius-sm);
+          text-align: left;
+          cursor: pointer;
+          transition: background-color 140ms var(--ease-out);
+        }
+        .dep:hover {
+          background: #121827;
+        }
+        .dep[aria-pressed="true"] {
+          background: #161d2e;
+        }
+        .dep[aria-pressed="true"] .to {
+          --flap-ink: #f2b04a;
+        }
+        .dep .br {
+          flex-basis: 100%;
+          height: 0;
+        }
+        .dep .arr-k {
+          display: inline-flex;
+          width: 16px;
+          color: var(--color-brand);
+        }
+        .dep .arr-k svg {
+          width: 16px;
+          height: 16px;
+        }
+        /* One line per train from 760 px; below that, two lines. */
+        @media (min-width: 760px) {
+          .dep {
+            flex-wrap: nowrap;
+          }
+          .dep .br,
+          .dep .arr-k {
+            display: none;
+          }
+        }
+        .cols {
+          display: none;
+          column-gap: calc(var(--c) * 0.6);
+          padding: 0 8px;
+        }
+        @media (min-width: 760px) {
+          .cols {
+            display: flex;
+          }
+        }
+        .cols > span {
+          flex: none;
+          width: calc(var(--n) * var(--c) + (var(--n) - 1) * 2px);
+        }
+
+        .housing {
+          background:
+            radial-gradient(120% 70% at 50% 0%, #121a2c 0%, transparent 60%),
+            var(--color-housing);
+          box-shadow:
+            inset 0 1px 0 #ffffff0d,
+            inset 0 -1px 0 #ffffff08;
+        }
+        .seg-ctl {
+          background: #0a0e18;
+          box-shadow: inset 0 0 0 1px var(--color-line);
+        }
+        .seg-ctl button[aria-pressed="true"] {
+          background: var(--color-fg);
+          color: var(--color-bg);
+        }
+        .card {
+          background: var(--color-tint);
+          box-shadow:
+            0 0 0 1px var(--color-line),
+            0 24px 40px -24px #000000a0;
+        }
+        .field {
+          background: #0a0e18;
+          box-shadow: inset 0 0 0 1px var(--color-line);
+        }
+        .tnum {
+          font-variant-numeric: tabular-nums lining-nums;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="#board"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-brand focus:px-4 focus:py-3 focus:text-on-brand"
+      >Skip to tonight's trains</a
+    >
+
+    <header class="hl-grid items-center py-4">
+      <div class="col-span-2 flex items-center gap-3 sm:col-span-3">
+        <i data-lucide="moon" class="size-5 text-brand" aria-hidden="true"></i>
+        <a href="#top" class="hl-hit inline-flex items-center font-display text-title font-semibold tracking-wide" id="top">Poorwill</a>
+      </div>
+      <nav
+        class="col-span-2 flex items-center justify-end gap-1 sm:col-span-5 lg:col-span-9"
+        aria-label="Main"
+      >
+        <a href="#cabins" class="hl-hit hidden items-center px-3 text-small text-soft hover:text-fg sm:inline-flex"
+          >Cabins</a
+        >
+        <a href="#night" class="hl-hit hidden items-center px-3 text-small text-soft hover:text-fg sm:inline-flex"
+          >The night</a
+        >
+        <span class="tnum mr-2 hidden px-3 text-small text-soft lg:inline" aria-hidden="true" id="clock"></span>
+        <a
+          href="#book"
+          class="hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-brand px-4 text-small font-semibold text-on-brand"
+        >
+          <i data-lucide="ticket" class="size-4" aria-hidden="true"></i>
+          Book a berth
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hl-grid" aria-labelledby="hero-h">
+        <div class="hl-bleed housing pb-12 pt-8 lg:pb-16 lg:pt-12">
+          <div class="hl-grid gap-y-3">
+            <h1 id="hero-h" class="sr-only" aria-live="polite">Fall asleep in Oakland. Wake up in Portland.</h1>
+
+            <p class="col-span-4 text-lead text-soft sm:col-span-2 sm:self-center lg:col-span-3" aria-hidden="true">
+              Fall asleep in
+            </p>
+            <div class="col-span-4 sm:col-span-6 lg:col-span-9" aria-hidden="true">
+              <div class="flaps big" id="w1" data-n="11"></div>
+            </div>
+            <p
+              class="col-span-4 mt-2 text-lead text-soft sm:col-span-2 sm:mt-0 sm:self-center lg:col-span-3"
+              aria-hidden="true"
+            >
+              Wake up in
+            </p>
+            <div class="col-span-4 sm:col-span-6 lg:col-span-9" aria-hidden="true">
+              <div class="flaps big" id="w2" data-n="11"></div>
+            </div>
+
+            <p class="col-span-4 mt-4 text-body text-soft sm:col-span-6 sm:col-start-3 lg:col-span-6 lg:col-start-4" id="trip">
+              Leaves Oakland at 21:40 from platform 2. Off in Portland at 07:55, after coffee.
+            </p>
+
+            <div class="col-span-4 mt-8 flex flex-wrap items-end justify-between gap-4 sm:col-span-8 lg:col-span-12">
+              <h2 class="font-display text-title font-semibold">Tonight</h2>
+              <div class="seg-ctl inline-flex rounded-md p-1" role="group" aria-label="Leaving from">
+                <button type="button" class="hl-hit whitespace-nowrap rounded-sm px-4 text-small font-medium" data-from="oak" aria-pressed="true">
+                  From Oakland
+                </button>
+                <button type="button" class="hl-hit whitespace-nowrap rounded-sm px-4 text-small font-medium" data-from="la" aria-pressed="false">
+                  From Los Angeles
+                </button>
+              </div>
+            </div>
+
+            <div class="col-span-4 sm:col-span-8 lg:col-span-12" id="board">
+              <div class="cols mb-2 text-caption text-soft" aria-hidden="true">
+                <span style="--n: 5">Leaves</span><span style="--n: 11">To</span><span style="--n: 5">Arrives</span
+                ><span style="--n: 10">Status</span>
+              </div>
+              <ul class="flex flex-col gap-1" id="rows" aria-label="Departures"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cabins" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="cabins-h">
+        <div class="col-span-4 sm:col-span-8 lg:col-span-5" data-reveal="0">
+          <h2 id="cabins-h" class="text-display">Two ways to sleep.</h2>
+          <p class="mt-6 max-w-md text-lead text-soft">
+            Every bed is made before you board. Breakfast comes to your door an hour before we pull in. Same price on
+            every route, one way, tax in.
+          </p>
+        </div>
+        <div class="hl-sub col-span-4 gap-y-6 sm:col-span-8 lg:col-span-6 lg:col-start-7">
+          <article class="card flex flex-col gap-6 rounded-lg p-6 col-span-4 sm:col-span-4 lg:col-span-3" data-reveal="1">
+            <div>
+              <h3 class="text-heading">Roomette</h3>
+              <p class="mt-1 text-small text-soft">One person</p>
+            </div>
+            <p class="font-display text-headline font-semibold tnum">$219</p>
+            <ul class="flex flex-col gap-3 text-small">
+              <li class="flex gap-3"><i data-lucide="bed-single" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>A real bed, six foot four</li>
+              <li class="flex gap-3"><i data-lucide="lock" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>A door that locks</li>
+              <li class="flex gap-3"><i data-lucide="lamp" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>Reading lamp and two outlets</li>
+              <li class="flex gap-3"><i data-lucide="coffee" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>Coffee and a roll at the door</li>
+            </ul>
+            <a href="#book" data-berth="room" class="hl-hit mt-auto inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-fg px-5 text-small font-semibold text-bg">Hold a roomette</a>
+          </article>
+          <article class="card flex flex-col gap-6 rounded-lg p-6 col-span-4 sm:col-span-4 lg:col-span-3" data-reveal="2">
+            <div>
+              <h3 class="text-heading">Cabin for two</h3>
+              <p class="mt-1 text-small text-soft">Two people, or one who sprawls</p>
+            </div>
+            <p class="font-display text-headline font-semibold tnum">$389</p>
+            <ul class="flex flex-col gap-3 text-small">
+              <li class="flex gap-3"><i data-lucide="bed-double" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>Upper and lower berth</li>
+              <li class="flex gap-3"><i data-lucide="shower-head" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>Your own washroom and shower</li>
+              <li class="flex gap-3"><i data-lucide="armchair" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>Two seats facing the window</li>
+              <li class="flex gap-3"><i data-lucide="croissant" class="size-5 shrink-0 text-brand" aria-hidden="true"></i>Breakfast for two at the door</li>
+            </ul>
+            <a href="#book" data-berth="cabin" class="hl-hit mt-auto inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-fg px-5 text-small font-semibold text-bg">Hold a cabin</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="night" class="hl-grid gap-y-10 border-t border-line py-16 lg:py-24" aria-labelledby="night-h">
+        <div class="col-span-4 sm:col-span-8 lg:col-span-4" data-reveal="0">
+          <h2 id="night-h" class="text-headline">Oakland to Portland, one night.</h2>
+          <p class="mt-4 text-body text-soft">The 21:40, hour by hour. Every route runs the same way.</p>
+        </div>
+        <ol class="hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-7 lg:col-start-6">
+          <li class="hl-sub col-span-4 sm:col-span-8 lg:col-span-7" data-reveal="1">
+            <p class="col-span-1 font-display text-title font-semibold text-brand tnum sm:col-span-2 lg:col-span-1">21:40</p>
+            <p class="col-span-3 sm:col-span-6 lg:col-span-6">Doors close. Your attendant already knows your name and how you take your coffee.</p>
+          </li>
+          <li class="hl-sub col-span-4 sm:col-span-8 lg:col-span-7" data-reveal="2">
+            <p class="col-span-1 font-display text-title font-semibold text-brand tnum sm:col-span-2 lg:col-span-1">22:30</p>
+            <p class="col-span-3 sm:col-span-6 lg:col-span-6">Lights low. The lounge car stays open until midnight, quiet voices only.</p>
+          </li>
+          <li class="hl-sub col-span-4 sm:col-span-8 lg:col-span-7" data-reveal="3">
+            <p class="col-span-1 font-display text-title font-semibold text-brand tnum sm:col-span-2 lg:col-span-1">04:10</p>
+            <p class="col-span-3 sm:col-span-6 lg:col-span-6">Past Mount Shasta. You won't see it. You'll be asleep.</p>
+          </li>
+          <li class="hl-sub col-span-4 sm:col-span-8 lg:col-span-7" data-reveal="4">
+            <p class="col-span-1 font-display text-title font-semibold text-brand tnum sm:col-span-2 lg:col-span-1">06:55</p>
+            <p class="col-span-3 sm:col-span-6 lg:col-span-6">A knock and a tray. We've been parked outside town since six, so the bed stayed still.</p>
+          </li>
+          <li class="hl-sub col-span-4 sm:col-span-8 lg:col-span-7" data-reveal="5">
+            <p class="col-span-1 font-display text-title font-semibold text-brand tnum sm:col-span-2 lg:col-span-1">07:55</p>
+            <p class="col-span-3 sm:col-span-6 lg:col-span-6">Portland. Showered, fed, and in town before the first flight from Oakland lands.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="hl-grid py-8 lg:py-12" aria-labelledby="slow-h">
+        <div class="col-span-4 rounded-lg bg-brand px-6 py-12 text-on-brand sm:col-span-8 sm:px-12 lg:col-span-12 lg:px-16 lg:py-16" data-reveal="0">
+          <div class="max-w-3xl">
+            <h2 id="slow-h" class="text-display">We go slow on purpose.</h2>
+            <p class="mt-6 text-lead">
+              We could have you in Portland at four in the morning. Nobody wants that. So we pull onto a siding outside
+              town, let the car go still, and wake you when the coffee's ready.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="book" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="book-h">
+        <div class="col-span-4 sm:col-span-8 lg:col-span-4" data-reveal="0">
+          <h2 id="book-h" class="text-headline">Book by six for tonight.</h2>
+          <p class="mt-4 text-body text-soft">
+            Hold a berth here and pay when you board. The desk answers 9 to 9, every day, at (510) 555-0142.
+          </p>
+          <dl class="mt-8 grid gap-4 text-small">
+            <div>
+              <dt class="text-soft">Oakland</dt>
+              <dd>Platform 2, 18 Fennel Wharf</dd>
+            </div>
+            <div>
+              <dt class="text-soft">Los Angeles</dt>
+              <dd>Track 9, 300 Corvina Street</dd>
+            </div>
+          </dl>
+        </div>
+        <form
+          class="card hl-sub col-span-4 gap-y-6 rounded-lg p-6 sm:col-span-8 sm:p-8 lg:col-span-7 lg:col-start-6"
+          id="hold"
+          data-reveal="1"
+        >
+          <label class="col-span-4 flex flex-col gap-2 sm:col-span-4 lg:col-span-4">
+            <span class="text-small text-soft">Train</span>
+            <select id="f-train" class="field hl-hit rounded-md px-3 text-body text-fg"></select>
+          </label>
+          <label class="col-span-4 flex flex-col gap-2 sm:col-span-4 lg:col-span-3">
+            <span class="text-small text-soft">Night</span>
+            <select id="f-night" class="field hl-hit rounded-md px-3 text-body text-fg"></select>
+          </label>
+          <fieldset class="col-span-4 sm:col-span-8 lg:col-span-7">
+            <legend class="mb-2 text-small text-soft">Berth</legend>
+            <div class="seg-ctl inline-flex flex-wrap rounded-md p-1" id="f-berth">
+              <button type="button" class="hl-hit whitespace-nowrap rounded-sm px-4 text-small font-medium" data-berth="room" aria-pressed="true">Roomette, $219</button>
+              <button type="button" class="hl-hit whitespace-nowrap rounded-sm px-4 text-small font-medium" data-berth="cabin" aria-pressed="false">Cabin for two, $389</button>
+            </div>
+          </fieldset>
+          <div class="col-span-4 flex flex-wrap items-center gap-4 sm:col-span-8 lg:col-span-7">
+            <button type="submit" class="hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-brand px-6 text-small font-semibold text-on-brand">
+              <i data-lucide="moon-star" class="size-4" aria-hidden="true"></i>
+              Hold my berth
+            </button>
+            <p class="text-small text-soft" id="hold-msg" role="status"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="hl-grid border-t border-line py-8">
+      <a href="https://humanlup.com" class="hl-hit inline-flex w-fit items-center text-caption text-soft hover:text-fg">Built by Lupo</a>
+    </footer>
+
+    <div class="hl-overlay" aria-hidden="true" hidden>
+      <div class="hl-grid">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const mq = matchMedia("(prefers-reduced-motion: reduce)");
+        let reduce = mq.matches;
+        const overlay = document.querySelector(".hl-overlay");
+        const HL = (window.HL = {
+          get reduce() {
+            return reduce;
+          },
+          toggleGrid(force) {
+            overlay.hidden = typeof force === "boolean" ? !force : !overlay.hidden;
+            return !overlay.hidden;
+          },
+        });
+        addEventListener("keydown", (e) => {
+          if (e.key !== "g" && e.key !== "G") return;
+          if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+          if (e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+          HL.toggleGrid();
+        });
+        if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+        if (window.Motion && !reduce) {
+          root.classList.add("hl-motion");
+          Motion.inView(
+            "[data-reveal]",
+            (el) => {
+              Motion.animate(
+                el,
+                { opacity: [0, 1], y: [16, 0] },
+                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
+              );
+            },
+            { amount: 0.15 }
+          );
+        }
+
+        /* ---------------- Timetable ---------------- */
+        const LINES = {
+          oak: {
+            city: "Oakland",
+            where: "platform 2",
+            deps: [
+              { t: "21:40", to: "Portland", arr: "07:55", st: "Boarding" },
+              { t: "22:15", to: "Los Angeles", arr: "07:30", st: "On time" },
+              { t: "22:50", to: "Reno", arr: "06:45", st: "Last cabin" },
+              { t: "23:20", to: "San Diego", arr: "09:10", st: "On time" },
+            ],
+          },
+          la: {
+            city: "Los Angeles",
+            where: "track 9",
+            deps: [
+              { t: "21:55", to: "Oakland", arr: "07:20", st: "Boarding" },
+              { t: "22:30", to: "Tucson", arr: "07:45", st: "On time" },
+              { t: "23:05", to: "Las Vegas", arr: "06:50", st: "On time" },
+              { t: "23:40", to: "Flagstaff", arr: "08:15", st: "Last cabin" },
+            ],
+          },
+        };
+
+        /* ---------------- Split-flap drum ---------------- */
+        // The order the flaps sit on the drum. A cell only ever turns forward through it.
+        const DRUM = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-";
+        const STEP = 46; // ms per flap
+
+        function makeCell() {
+          const el = document.createElement("span");
+          el.className = "cell";
+          el.innerHTML = '<i class="t"><b></b></i><i class="b"><b></b></i><i class="ft"><b></b></i><i class="fb"><b></b></i>';
+          const [t, b, ft, fb] = [...el.children].map((n) => n.firstChild);
+          return { el, t, b, ft, fb, cur: " ", target: " ", running: false, timer: 0, anims: [] };
+        }
+        function paint(c, ch) {
+          // Drop any flap still held mid-fold, then write the letter on all four halves.
+          c.anims.forEach((a) => a.cancel());
+          c.anims = [];
+          c.t.textContent = c.b.textContent = c.ft.textContent = c.fb.textContent = ch;
+          c.cur = ch;
+        }
+        function step(c) {
+          if (c.cur === c.target) return void (c.running = false);
+          if (reduce) {
+            paint(c, c.target);
+            c.running = false;
+            return;
+          }
+          const i = DRUM.indexOf(c.cur);
+          const next = DRUM[(i + 1) % DRUM.length];
+          // Behind the falling top flap: next. On the falling flap: current. Rising bottom flap: next.
+          c.t.textContent = next;
+          c.ft.textContent = c.cur;
+          c.fb.textContent = next;
+          c.b.textContent = c.cur;
+          const ft = c.ft.parentNode,
+            fb = c.fb.parentNode;
+          // Both flaps hold their end pose until the step is over, so the folded top flap
+          // never springs back flat with the old letter on it.
+          c.anims = [
+            ft.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(-90deg)" }], {
+              duration: STEP * 0.55,
+              easing: "cubic-bezier(.5,0,.9,.6)",
+              fill: "forwards",
+            }),
+            fb.animate([{ transform: "rotateX(90deg)" }, { transform: "rotateX(0deg)" }], {
+              duration: STEP * 0.5,
+              delay: STEP * 0.5,
+              easing: "cubic-bezier(.2,.7,.3,1)",
+              fill: "both",
+            }),
+          ];
+          c.cur = next;
+          c.timer = setTimeout(() => {
+            // Settle: every half shows next, then release the held flaps to their resting pose.
+            c.b.textContent = next;
+            c.ft.textContent = next;
+            c.anims.forEach((a) => a.cancel());
+            c.anims = [];
+            step(c);
+          }, STEP);
+        }
+        function flipTo(c, ch, delay = 0) {
+          ch = DRUM.includes(ch) ? ch : " ";
+          c.target = ch;
+          if (reduce) {
+            clearTimeout(c.timer);
+            c.running = false;
+            paint(c, ch);
+            return;
+          }
+          if (c.running) return; // already turning: it will stop on the new target
+          c.running = true;
+          c.timer = setTimeout(() => step(c), delay);
+        }
+        function makeGroup(host, n) {
+          host.style.setProperty("--n", n);
+          const cells = Array.from({ length: n }, makeCell);
+          cells.forEach((c) => {
+            paint(c, " ");
+            host.appendChild(c.el);
+          });
+          return {
+            host,
+            cells,
+            set(text, delay = 0, per = 24) {
+              const s = text.toUpperCase().padEnd(n).slice(0, n);
+              cells.forEach((c, k) => flipTo(c, s[k], delay + k * per));
+            },
+          };
+        }
+
+        /* ---------------- Board ---------------- */
+        const w1 = makeGroup(document.getElementById("w1"), 11);
+        const w2 = makeGroup(document.getElementById("w2"), 11);
+        const rowsEl = document.getElementById("rows");
+        const rows = [];
+        const SEGS = [
+          ["t", 5],
+          ["to", 11],
+          ["arr", 5],
+          ["st", 10],
+        ];
+        for (let r = 0; r < 4; r++) {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dep flaps";
+          btn.setAttribute("aria-pressed", "false");
+          const groups = {};
+          for (const [key, n] of SEGS) {
+            if (key === "arr") {
+              const br = document.createElement("span");
+              br.className = "br";
+              const k = document.createElement("span");
+              k.className = "arr-k";
+              k.innerHTML = '<i data-lucide="sunrise"></i>';
+              k.setAttribute("aria-hidden", "true");
+              btn.append(br, k);
+            }
+            const seg = document.createElement("span");
+            seg.className = "seg flaps " + key;
+            seg.setAttribute("aria-hidden", "true");
+            btn.appendChild(seg);
+            groups[key] = makeGroup(seg, n);
+          }
+          btn.addEventListener("click", () => pick(r));
+          li.appendChild(btn);
+          rowsEl.appendChild(li);
+          rows.push({ btn, groups });
+        }
+
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+
+        let from = "oak";
+        let sel = 0;
+        const heroH = document.getElementById("hero-h");
+        const trip = document.getElementById("trip");
+
+        function tellTrip() {
+          const L = LINES[from],
+            d = L.deps[sel];
+          heroH.textContent = `Fall asleep in ${L.city}. Wake up in ${d.to}.`;
+          trip.textContent = `Leaves ${L.city} at ${d.t} from ${L.where}. Off in ${d.to} at ${d.arr}, after coffee.`;
+          rows.forEach((row, i) => row.btn.setAttribute("aria-pressed", String(i === sel)));
+          syncForm();
+        }
+        function pick(i, delay = 0) {
+          sel = i;
+          w2.set(LINES[from].deps[i].to, delay, 30);
+          tellTrip();
+        }
+        function loadLine(key, first = false) {
+          from = key;
+          sel = 0;
+          document.querySelectorAll("[data-from]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.from === key)));
+          const L = LINES[key];
+          const base = first ? 350 : 0;
+          w1.set(L.city, base, 30);
+          w2.set(L.deps[0].to, base + 160, 30);
+          L.deps.forEach((d, r) => {
+            const g = rows[r].groups;
+            const o = base + 420 + r * 140;
+            g.t.set(d.t, o, 22);
+            g.to.set(d.to, o + 120, 22);
+            g.arr.set(d.arr, o + 380, 22);
+            g.st.set(d.st, o + 500, 22);
+            rows[r].btn.setAttribute(
+              "aria-label",
+              `${d.t} to ${d.to}, arrives ${d.arr}. ${d.st}.`
+            );
+          });
+          fillTrains();
+          tellTrip();
+        }
+        document.querySelectorAll("[data-from]").forEach((b) =>
+          b.addEventListener("click", () => {
+            if (b.dataset.from !== from) loadLine(b.dataset.from);
+          })
+        );
+
+        /* Cell sizes come from the room each group has on the grid. */
+        const boardEl = document.getElementById("board");
+        function size() {
+          const big = document.getElementById("w1").parentElement.clientWidth;
+          const C = Math.min(96, Math.floor((big - 3 * 10) / 11));
+          document.getElementById("w1").style.setProperty("--c", C + "px");
+          document.getElementById("w2").style.setProperty("--c", C + "px");
+          const W = boardEl.clientWidth - 16; // row padding
+          const wide = innerWidth >= 760;
+          // wide: 31 cells, 27 cell gaps, 3 segment gaps of 0.6c. Phone: first line has 16 cells, 15 gaps, 1 segment gap.
+          // Phone, second line: sunrise mark (16 px), 15 cells, 13 gaps, 2 segment gaps.
+          const c = wide ? (W - 54) / (31 + 1.8) : Math.min((W - 30) / (16 + 0.6), (W - 42) / (15 + 1.2));
+          boardEl.style.setProperty("--c", Math.min(wide ? 40 : 24, Math.floor(c)) + "px");
+        }
+        size();
+        new ResizeObserver(size).observe(document.body);
+
+        /* ---------------- Hold a berth ---------------- */
+        const fTrain = document.getElementById("f-train");
+        const fNight = document.getElementById("f-night");
+        const msg = document.getElementById("hold-msg");
+        let berth = "room";
+        function fillTrains() {
+          fTrain.innerHTML = "";
+          for (const [k, L] of Object.entries(LINES))
+            L.deps.forEach((d, i) => {
+              const o = new Option(`${L.city} ${d.t} to ${d.to}`, `${k}:${i}`);
+              fTrain.add(o);
+            });
+        }
+        function syncForm() {
+          fTrain.value = `${from}:${sel}`;
+          msg.textContent = "";
+        }
+        const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "short", day: "numeric" });
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(Date.now() + i * 864e5);
+          fNight.add(new Option(i === 0 ? `Tonight, ${fmt.format(d)}` : fmt.format(d), String(i)));
+        }
+        function setBerth(b) {
+          berth = b;
+          document.querySelectorAll("#f-berth [data-berth]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.berth === b)));
+          msg.textContent = "";
+        }
+        document.querySelectorAll("#f-berth [data-berth]").forEach((x) => x.addEventListener("click", () => setBerth(x.dataset.berth)));
+        document.querySelectorAll("a[data-berth]").forEach((a) => a.addEventListener("click", () => setBerth(a.dataset.berth)));
+        fTrain.addEventListener("change", () => {
+          const [k, i] = fTrain.value.split(":");
+          if (k !== from) loadLine(k);
+          pick(Number(i));
+        });
+        fNight.addEventListener("change", () => (msg.textContent = ""));
+        document.getElementById("hold").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const [k, i] = fTrain.value.split(":");
+          const d = LINES[k].deps[Number(i)];
+          const night = fNight.options[fNight.selectedIndex].text.replace("Tonight, ", "");
+          const what = berth === "room" ? "Roomette" : "Cabin for two";
+          const price = berth === "room" ? "$219" : "$389";
+          msg.textContent = `${what} held on the ${d.t} to ${d.to}, ${night}. ${price} when you board.`;
+        });
+
+        /* ---------------- Clock ---------------- */
+        const clock = document.getElementById("clock");
+        const cf = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Los_Angeles", hour: "2-digit", minute: "2-digit" });
+        const tick = () => (clock.textContent = `Oakland ${cf.format(new Date())}`);
+        tick();
+        setInterval(tick, 15000);
+
+        mq.addEventListener("change", (e) => {
+          reduce = e.matches;
+          if (reduce) {
+            [w1, w2, ...rows.flatMap((r) => Object.values(r.groups))].forEach((g) =>
+              g.cells.forEach((c) => {
+                clearTimeout(c.timer);
+                c.running = false;
+                paint(c, c.target);
+              })
+            );
+          }
+        });
+
+        loadLine("oak", true);
+      })();
+    </script>
+  </body>
+</html>
