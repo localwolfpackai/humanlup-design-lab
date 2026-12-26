@@ -698,9 +698,12 @@
           el.className = "cell";
           el.innerHTML = '<i class="t"><b></b></i><i class="b"><b></b></i><i class="ft"><b></b></i><i class="fb"><b></b></i>';
           const [t, b, ft, fb] = [...el.children].map((n) => n.firstChild);
-          return { el, t, b, ft, fb, cur: " ", target: " ", running: false, timer: 0 };
+          return { el, t, b, ft, fb, cur: " ", target: " ", running: false, timer: 0, anims: [] };
         }
         function paint(c, ch) {
+          // Drop any flap still held mid-fold, then write the letter on all four halves.
+          c.anims.forEach((a) => a.cancel());
+          c.anims = [];
           c.t.textContent = c.b.textContent = c.ft.textContent = c.fb.textContent = ch;
           c.cur = ch;
         }
@@ -720,20 +723,28 @@
           c.b.textContent = c.cur;
           const ft = c.ft.parentNode,
             fb = c.fb.parentNode;
-          ft.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(-90deg)" }], {
-            duration: STEP * 0.55,
-            easing: "cubic-bezier(.5,0,.9,.6)",
-          });
-          fb.animate([{ transform: "rotateX(90deg)" }, { transform: "rotateX(0deg)" }], {
-            duration: STEP * 0.5,
-            delay: STEP * 0.5,
-            easing: "cubic-bezier(.2,.7,.3,1)",
-            fill: "backwards",
-          });
+          // Both flaps hold their end pose until the step is over, so the folded top flap
+          // never springs back flat with the old letter on it.
+          c.anims = [
+            ft.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(-90deg)" }], {
+              duration: STEP * 0.55,
+              easing: "cubic-bezier(.5,0,.9,.6)",
+              fill: "forwards",
+            }),
+            fb.animate([{ transform: "rotateX(90deg)" }, { transform: "rotateX(0deg)" }], {
+              duration: STEP * 0.5,
+              delay: STEP * 0.5,
+              easing: "cubic-bezier(.2,.7,.3,1)",
+              fill: "both",
+            }),
+          ];
           c.cur = next;
           c.timer = setTimeout(() => {
+            // Settle: every half shows next, then release the held flaps to their resting pose.
             c.b.textContent = next;
             c.ft.textContent = next;
+            c.anims.forEach((a) => a.cancel());
+            c.anims = [];
             step(c);
           }, STEP);
         }
